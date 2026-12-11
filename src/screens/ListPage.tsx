@@ -110,7 +110,7 @@ function BookRow({ book, mine, open, onToggle, run }: { book: Book; mine: boolea
       <span className="row-main">
         <span className="serif lead" style={{ display: "block" }}>{book.title}</span>
         {book.author && <span className="caption" style={{ display: "block" }}>{book.author}</span>}
-        {book.reading_now && <span className="tag label">Reading now</span>}
+        {book.reading_now && book.status === "to_read" && <span className="tag label">Reading now</span>}
         {rating && <span className="caption" style={{ display: "block", color: "var(--color-ink)" }}>“{rating}”</span>}
       </span>
     </>

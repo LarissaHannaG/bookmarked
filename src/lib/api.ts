@@ -121,7 +121,7 @@ export async function finishBook(id: string, rating: number, finishedAt: string)
 }
 
 export async function moveBackToRead(id: string) {
-  must(await supabase.from("books").update({ status: "to_read", finished_at: null, rating: null }).eq("id", id));
+  must(await supabase.from("books").update({ status: "to_read", reading_now: false, finished_at: null, rating: null }).eq("id", id));
 }
 
 export async function deleteBook(id: string) {
@@ -129,7 +129,7 @@ export async function deleteBook(id: string) {
 }
 
 export async function getReadingNow(ownerId: string): Promise<Book | null> {
-  return must(await supabase.from("books").select(BOOK_FIELDS).eq("owner_id", ownerId).eq("reading_now", true).maybeSingle());
+  return must(await supabase.from("books").select(BOOK_FIELDS).eq("owner_id", ownerId).eq("reading_now", true).eq("status", "to_read").maybeSingle());
 }
 
 export async function getFinishedBooks(ownerId: string): Promise<Pick<Book, "started_at" | "finished_at">[]> {
@@ -161,7 +161,7 @@ export async function getFriendsReading(userId: string): Promise<{ following: nu
   const friends = await getFollowing(userId);
   if (friends.length === 0) return { following: 0, reading: [] };
   const books = must(
-    await supabase.from("books").select("id,title,author,color,owner_id").in("owner_id", friends.map((f) => f.id)).eq("reading_now", true),
+    await supabase.from("books").select("id,title,author,color,owner_id").in("owner_id", friends.map((f) => f.id)).eq("reading_now", true).eq("status", "to_read"),
   ) as (Pick<Book, "id" | "title" | "author" | "color"> & { owner_id: string })[];
   const byId = new Map(friends.map((f) => [f.id, f]));
   return {

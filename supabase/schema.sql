@@ -100,3 +100,15 @@ create policy "follow as yourself" on public.follows
   for insert to authenticated with check (follower_id = (select auth.uid()));
 create policy "unfollow as yourself" on public.follows
   for delete to authenticated using (follower_id = (select auth.uid()));
+
+-- ---------- A finished book is never "reading now" (also in fix-reading-now.sql) ----------
+create or replace function public.clear_reading_now_when_read() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if new.status = 'read' then new.reading_now := false; end if;
+  return new;
+end;
+$$;
+create trigger clear_reading_now_when_read
+  before insert or update on public.books
+  for each row execute function public.clear_reading_now_when_read();

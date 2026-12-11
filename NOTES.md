@@ -29,3 +29,4 @@ One line each is enough.
 - Larissa found: search results stayed visible after following someone. Fixed: following clears the search.
 - Button label: 'following' → 'unfollow' for people you already follow.
 - Book actions: delete looked misplaced (underlined text next to pills) and the arrow in 'finished it' bothered Larissa. Now three matching pills, no arrow, shorter labels.
+- Finishing a book is now two steps: rating, then the finish date (today by default, can't be in the future or before the start date). Stats use that date.

@@ -110,11 +110,12 @@ export async function stopReading(book: Book) {
   must(await supabase.from("books").update({ reading_now: false }).eq("id", book.id));
 }
 
-export async function finishBook(id: string, rating: number) {
+/** finishedAt is the chosen finishing date as an ISO timestamp. */
+export async function finishBook(id: string, rating: number, finishedAt: string) {
   must(
     await supabase
       .from("books")
-      .update({ status: "read", reading_now: false, finished_at: new Date().toISOString(), rating })
+      .update({ status: "read", reading_now: false, finished_at: finishedAt, rating })
       .eq("id", id),
   );
 }

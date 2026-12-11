@@ -29,7 +29,10 @@ export async function logIn(email: string, password: string) {
   if (error) throw error;
 }
 
-export const logOut = () => supabase.auth.signOut();
+export async function logOut() {
+  window.location.hash = "/";
+  await supabase.auth.signOut();
+}
 
 // ---------- profiles ----------
 export async function getProfile(id: string): Promise<Profile> {

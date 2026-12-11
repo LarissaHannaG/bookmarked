@@ -49,7 +49,7 @@ export default function App() {
 function Router() {
   const route = useRoute();
   let p;
-  if ((p = match("/list/:id", route))) return <ListPage key={p.id} id={p.id} />;
+  if ((p = match("/list/:id", route))) return <ListPage key={route} id={p.id} />;
   if ((p = match("/book/:id/finish", route))) return <Finish id={p.id} />;
   if ((p = match("/u/:username", route))) return <FriendProfile username={p.username} />;
   if (route === "/stats") return <Stats />;

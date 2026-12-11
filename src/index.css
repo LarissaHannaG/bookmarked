@@ -137,7 +137,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
 .tabs button[aria-selected="true"] { opacity: 1; box-shadow: inset 0 -2px 0 var(--color-ink); }
 
 /* ---------- book cover ---------- */
-.cover { flex: 0 0 auto; border-radius: var(--radius-sm); }
+.cover { display: inline-block; flex: 0 0 auto; border-radius: var(--radius-sm); }
 
 /* ---------- stats ---------- */
 .huge { font-size: var(--type-display-size); line-height: var(--type-display-line); letter-spacing: var(--tracking-huge); margin-top: var(--space-md); }

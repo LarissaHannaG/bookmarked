@@ -24,3 +24,5 @@ One line each is enough.
 - Round 5 (scallop panel) was too much. Round 6: back to Butter; no accent colour at all (black progress bars, outline-only buttons), colour only on the rotating striped books.
 - Book covers: white stripes / black outlines didn't work; picked tonal stripes (two shades of one colour) from six options.
 - Locked in: Butter (yellow + black, Fraunces Soft + Figtree, no accent colour, tonal-stripe books in tomato/sage/merlot/sky/rose/lilac).
+- Core flow built (11 Dec): Supabase auth, lists, books with to read/read, reading now, playful rating, stats, friends, PWA manifest + icon.
+- Tested full flow with two test accounts (tess_test, milo_test): sign up, lists, books, reading now, rating, stats, follow + friend view all work; RLS blocks editing others' data. Fixed: cover hidden on finish screen, land on Read tab after finishing, logout resets to start page.

@@ -22,7 +22,7 @@ export function Finish({ id }: { id: string }) {
     setBusy(true);
     try {
       await finishBook(id, rating);
-      go(`/list/${b.list_id}`);
+      go(`/list/${b.list_id}?tab=read`);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
       setBusy(false);

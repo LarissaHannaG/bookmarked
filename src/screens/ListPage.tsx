@@ -12,7 +12,7 @@ export function ListPage({ id }: { id: string }) {
   const me = useMe();
   const list = useAsync(() => getList(id), [id]);
   const books = useAsync(() => getBooks(id), [id]);
-  const [tab, setTab] = useState<BookStatus>("to_read");
+  const [tab, setTab] = useState<BookStatus>(window.location.hash.includes("tab=read") ? "read" : "to_read");
   const [open, setOpen] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState("");

@@ -31,3 +31,4 @@ One line each is enough.
 - Book actions: delete looked misplaced (underlined text next to pills) and the arrow in 'finished it' bothered Larissa. Now three matching pills, no arrow, shorter labels.
 - Finishing a book is now two steps: rating, then the finish date (today by default, can't be in the future or before the start date). Stats use that date.
 - Live (11 Dec): https://larissahannag.github.io/bookmarked/ via GitHub Pages from LarissaHannaG/bookmarked. Commits re-signed with personal email before first push.
+- App icon: Larissa picked option 2 from design/icon-options.html, one striped tomato book on butter.

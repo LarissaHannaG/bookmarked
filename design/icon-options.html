@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bookmarked: app icon options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,100&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --butter: #F7E594; --ink: #1C1917;
+    --t1: #E2553A; --t1l: #EFA293; --s1: #8FB996; --s1l: #C1D8C5; --m1: #570301; --m1l: #A37473;
+    --k1: #BAD6FD; --k1l: #D9E8FE; --r1: #F5BAD5; --r1l: #FAD9E8; --l1: #B9A4E0; --l1l: #D8CDEE;
+  }
+  body { background: var(--butter); color: var(--ink); font-family: Figtree, sans-serif; padding: 48px 32px 80px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 48; font-weight: 380; font-size: 44px; letter-spacing: -.015em; }
+  .sub { font-size: 15px; margin: 8px 0 32px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 32px; }
+  .opt { border-top: 1px solid var(--ink); padding-top: 12px; }
+  .lab { font-weight: 600; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+  .name { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 48; font-weight: 380; font-size: 22px; margin: 2px 0 4px; }
+  .desc { font-size: 13px; opacity: .8; margin-bottom: 16px; min-height: 36px; }
+  .show { display: flex; gap: 22px; align-items: flex-end; }
+  /* icon canvas: designed at 180px, iOS-style rounded corners */
+  .icon { color: var(--ink); text-shadow: none; width: 180px; height: 180px; border-radius: 40px; overflow: hidden; position: relative; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(28,25,23,.12); }
+  .mini { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; }
+  .mini .icon { transform: scale(.333); transform-origin: top left; }
+  .mini .frame { width: 60px; height: 60px; border-radius: 13px; overflow: hidden; }
+  .phone { margin-top: 48px; border-top: 1px solid var(--ink); padding-top: 12px; }
+  .home { margin-top: 16px; display: inline-grid; grid-template-columns: repeat(4, 60px); gap: 22px 22px; padding: 28px; border-radius: 32px;
+          background: linear-gradient(160deg, #6E8BA8, #C8A2A8 60%, #E9C9A0); }
+  .home .mini { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .stub { width: 60px; height: 60px; border-radius: 13px; background: rgba(255,255,255,.35); }
+
+  .bg-butter { background: var(--butter); }
+  .bg-ink { background: var(--ink); }
+  .stripes { position: absolute; background: repeating-linear-gradient(90deg, var(--a) 0 7px, var(--b) 7px 14px); border-radius: 6px; }
+  .hstripes { position: absolute; background: repeating-linear-gradient(0deg, var(--a) 0 6px, var(--b) 6px 12px); border-radius: 6px; }
+  .serif { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 144; font-weight: 400; position: absolute; line-height: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>app icon: options</h1>
+  <p class="sub">Each shown large and at real home-screen size. Newest: options 2 + 6 combined (first row). Earlier options and the current icon below.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="phone">
+    <div class="lab">On a home screen</div>
+    <div class="home" id="home"></div>
+  </div>
+</div>
+
+<template id="c1"><div class="icon bg-butter"><span class="stripes" style="--a:var(--t1);--b:var(--t1l);left:58px;top:26px;width:64px;height:108px;border-radius:8px"></span><span class="stripes" style="--a:var(--m1);--b:var(--m1l);left:95px;top:108px;width:22px;height:54px;border-radius:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)"></span></div></template>
+<template id="c2"><div class="icon bg-butter"><span class="stripes" style="--a:var(--t1);--b:var(--t1l);left:58px;top:26px;width:64px;height:108px;border-radius:8px"></span><span class="stripes" style="--a:var(--l1);--b:var(--l1l);left:95px;top:108px;width:22px;height:54px;border-radius:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)"></span></div></template>
+<template id="c3"><div class="icon bg-butter"><span class="stripes" style="--a:var(--t1);--b:var(--t1l);left:58px;top:26px;width:64px;height:108px;border-radius:8px"></span><span style="position:absolute;left:95px;top:108px;width:22px;height:54px;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)"></span></div></template>
+<template id="c4"><div class="icon bg-butter"><span class="stripes" style="--a:var(--l1);--b:var(--l1l);left:58px;top:36px;width:64px;height:108px;border-radius:8px"></span><span class="stripes" style="--a:var(--t1);--b:var(--t1l);left:94px;top:16px;width:24px;height:54px;border-radius:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)"></span></div></template>
+<template id="i1"><!-- current: three spines on a shelf -->
+  <div class="icon bg-butter">
+    <span class="stripes" style="--a:var(--t1);--b:var(--t1l);left:53px;top:60px;width:25px;height:74px"></span>
+    <span class="stripes" style="--a:var(--l1);--b:var(--l1l);left:82px;top:49px;width:30px;height:85px"></span>
+    <span class="stripes" style="--a:var(--s1);--b:var(--s1l);left:115px;top:67px;width:23px;height:67px"></span>
+    <span style="position:absolute;left:42px;top:134px;width:96px;height:3px;border-radius:2px;background:var(--ink)"></span>
+  </div>
+</template>
+<template id="i2"><!-- one book -->
+  <div class="icon bg-butter">
+    <span class="stripes" style="--a:var(--t1);--b:var(--t1l);left:58px;top:36px;width:64px;height:108px;border-radius:8px"></span>
+  </div>
+</template>
+<template id="i3"><!-- serif b -->
+  <div class="icon bg-butter">
+    <span class="serif" style="font-size:150px;left:46px;top:4px">b</span>
+  </div>
+</template>
+<template id="i4"><!-- serif b with striped bookmark -->
+  <div class="icon bg-butter">
+    <span class="serif" style="font-size:150px;left:40px;top:4px">b</span>
+    <span class="stripes" style="--a:var(--t1);--b:var(--t1l);left:112px;top:0;width:28px;height:84px;border-radius:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)"></span>
+  </div>
+</template>
+<template id="i5"><!-- stack of books lying down -->
+  <div class="icon bg-butter">
+    <span class="hstripes" style="--a:var(--s1);--b:var(--s1l);left:40px;top:110px;width:104px;height:26px;background:repeating-linear-gradient(90deg,var(--a) 0 7px,var(--b) 7px 14px)"></span>
+    <span class="hstripes" style="--a:var(--l1);--b:var(--l1l);left:50px;top:82px;width:88px;height:26px;background:repeating-linear-gradient(90deg,var(--a) 0 7px,var(--b) 7px 14px)"></span>
+    <span class="hstripes" style="--a:var(--t1);--b:var(--t1l);left:44px;top:54px;width:96px;height:26px;background:repeating-linear-gradient(90deg,var(--a) 0 7px,var(--b) 7px 14px)"></span>
+  </div>
+</template>
+<template id="i6"><!-- bookmark ribbon only -->
+  <div class="icon bg-butter">
+    <span class="stripes" style="--a:var(--t1);--b:var(--t1l);left:60px;top:0;width:60px;height:138px;border-radius:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)"></span>
+  </div>
+</template>
+<template id="i7"><!-- dark: butter b on ink -->
+  <div class="icon bg-ink">
+    <span class="serif" style="font-size:150px;left:46px;top:4px;color:var(--butter)">b</span>
+  </div>
+</template>
+
+<script>
+  const opts = [
+    ["c1", "2 + 6 · A", "Book, merlot ribbon", "The tomato book with a merlot bookmark ribbon hanging out of the bottom."],
+    ["c2", "2 + 6 · B", "Book, lilac ribbon", "Same, with a lilac ribbon: softer, more colour."],
+    ["c3", "2 + 6 · C", "Book, black ribbon", "Same, with a solid black ribbon to match the app's black details."],
+    ["c4", "2 + 6 · D", "Ribbon on top", "A lilac book with a tomato ribbon peeking out of the top edge."],
+    ["i1", "Current", "Three spines on a shelf", "What's live now, for comparison."],
+    ["i2", "Option 2", "One striped book", "A single tomato book, big and simple. Reads clearly at small size."],
+    ["i3", "Option 3", "Serif b", "Just the soft serif b in black on butter, like the headings in the app."],
+    ["i4", "Option 4", "b with a bookmark", "The serif b with a striped bookmark ribbon hanging from the top."],
+    ["i5", "Option 5", "A stack of books", "Three books lying on top of each other, in the app's stripe colours."],
+    ["i6", "Option 6", "Bookmark ribbon", "One striped ribbon hanging from the top edge, a nod to the name."],
+    ["i7", "Option 7", "Dark b", "The butter b on black, so it stands out on a busy home screen."],
+  ];
+  const grid = document.getElementById("grid"), home = document.getElementById("home");
+  const icon = (id) => document.getElementById(id).content.firstElementChild.cloneNode(true);
+  for (const [id, lab, name, desc] of opts) {
+    const el = document.createElement("div");
+    el.className = "opt";
+    el.innerHTML = `<div class="lab">${lab}</div><div class="name">${name}</div><div class="desc">${desc}</div><div class="show"></div>`;
+    const big = icon(id);
+    const mini = document.createElement("div"); mini.className = "mini";
+    const frame = document.createElement("div"); frame.className = "frame"; frame.appendChild(icon(id));
+    mini.appendChild(frame); mini.append("bookmarked");
+    el.querySelector(".show").append(big, mini);
+    grid.appendChild(el);
+    const h = document.createElement("div"); h.className = "mini";
+    const f = document.createElement("div"); f.className = "frame"; f.appendChild(icon(id));
+    h.append(f, lab === "Current" ? "current" : lab.replace("Option ", "opt ").replace("2 + 6 · ", "mix "));
+    home.appendChild(h);
+  }
+  home.append(...Array.from({ length: 1 }, () => Object.assign(document.createElement("div"), { className: "stub" })));
+</script>
+</body>
+</html>

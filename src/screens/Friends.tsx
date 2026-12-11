@@ -33,7 +33,7 @@ export function Friends() {
         <span className="serif lead" style={{ display: "block" }}>{p.display_name}</span>
         <span className="caption">@{p.username}</span>
       </a>
-      <button className="btn btn-small row-end" onClick={() => toggle(p)}>{followingIds.has(p.id) ? "following" : "follow"}</button>
+      <button className="btn btn-small row-end" onClick={() => toggle(p)}>{followingIds.has(p.id) ? "unfollow" : "follow"}</button>
     </div>
   );
 

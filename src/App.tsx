@@ -1,35 +1,58 @@
-import { tokens } from "../design/tokens";
-import { Button } from "./components/Button";
-import { Stack } from "./components/Stack";
+import { useEffect, useState } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { getProfile } from "./lib/api";
+import { match, useRoute } from "./lib/router";
+import { MeContext } from "./lib/session";
+import { supabase, supabaseConfigured } from "./lib/supabase";
+import type { Profile } from "./lib/types";
+import { Auth } from "./screens/Auth";
+import { Finish } from "./screens/Finish";
+import { FriendProfile } from "./screens/FriendProfile";
+import { Friends } from "./screens/Friends";
+import { Home } from "./screens/Home";
+import { ListPage } from "./screens/ListPage";
+import { Stats } from "./screens/Stats";
 
-/**
- * Placeholder screen: shows the current tokens so it's obvious whether the
- * design step has happened. Replace it with the core flow from BRIEF.md.
- */
 export default function App() {
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [me, setMe] = useState<Profile | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!supabaseConfigured) return;
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  const userId = session?.user.id;
+  useEffect(() => {
+    if (!userId) return setMe(null);
+    getProfile(userId).then(setMe, (e: Error) => setError(e.message));
+  }, [userId]);
+
+  if (!supabaseConfigured) {
+    return <main className="screen"><h1 className="title">almost,</h1><p>Add the Supabase URL and publishable key to <code>.env.local</code> (see <code>.env.example</code>), then restart <code>npm run dev</code>.</p></main>;
+  }
+  if (session === undefined) return <main className="screen" />;
+  if (!session) return <Auth />;
+  if (error) return <main className="screen"><p className="error">{error}</p></main>;
+  if (!me) return <main className="screen" />;
+
   return (
-    <main style={{ maxWidth: 720, margin: "0 auto", padding: "var(--space-xl) var(--space-md)" }}>
-      <Stack gap="lg">
-        <Stack gap="sm">
-          <small>52 Builds · new build</small>
-          <h1>Unstyled on purpose</h1>
-          <p style={{ color: "var(--color-muted)" }}>
-            Fill in BRIEF.md, then ask Claude to start the design step. These swatches update as soon as design/tokens.ts changes.
-          </p>
-        </Stack>
-        <Stack row gap="sm" style={{ flexWrap: "wrap" }}>
-          {Object.entries(tokens.color).map(([name, hex]) => (
-            <Stack key={name} gap="xs" style={{ width: 88 }}>
-              <div style={{ height: 56, borderRadius: "var(--radius-sm)", background: hex, border: "1px solid var(--color-line)" }} />
-              <small>{name}</small>
-            </Stack>
-          ))}
-        </Stack>
-        <Stack row gap="sm">
-          <Button>Primary action</Button>
-          <Button variant="quiet">Secondary</Button>
-        </Stack>
-      </Stack>
-    </main>
+    <MeContext.Provider value={me}>
+      <Router />
+    </MeContext.Provider>
   );
+}
+
+function Router() {
+  const route = useRoute();
+  let p;
+  if ((p = match("/list/:id", route))) return <ListPage key={p.id} id={p.id} />;
+  if ((p = match("/book/:id/finish", route))) return <Finish id={p.id} />;
+  if ((p = match("/u/:username", route))) return <FriendProfile username={p.username} />;
+  if (route === "/stats") return <Stats />;
+  if (route === "/friends") return <Friends />;
+  return <Home />;
 }

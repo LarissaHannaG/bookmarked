@@ -28,3 +28,4 @@ One line each is enough.
 - Tested full flow with two test accounts (tess_test, milo_test): sign up, lists, books, reading now, rating, stats, follow + friend view all work; RLS blocks editing others' data. Fixed: cover hidden on finish screen, land on Read tab after finishing, logout resets to start page.
 - Larissa found: search results stayed visible after following someone. Fixed: following clears the search.
 - Button label: 'following' → 'unfollow' for people you already follow.
+- Book actions: delete looked misplaced (underlined text next to pills) and the arrow in 'finished it' bothered Larissa. Now three matching pills, no arrow, shorter labels.

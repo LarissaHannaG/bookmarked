@@ -121,11 +121,11 @@ function BookRow({ book, mine, open, onToggle, run }: { book: Book; mine: boolea
       <button className="row" aria-expanded={open} onClick={onToggle} style={open ? { borderBottom: 0 } : undefined}>{body}</button>
       {open && (
         <div className="actions">
-          {book.status === "to_read" && !book.reading_now && <button className="btn btn-small" onClick={() => run(() => setReadingNow(book))}>reading it now</button>}
-          {book.status === "to_read" && book.reading_now && <button className="btn btn-small" onClick={() => run(() => stopReading(book))}>not reading it now</button>}
-          {book.status === "to_read" && <button className="btn btn-small" onClick={() => go(`/book/${book.id}/finish`)}>finished it →</button>}
-          {book.status === "read" && <button className="btn btn-small" onClick={() => run(() => moveBackToRead(book.id))}>move back to “to read”</button>}
-          <button className="text-btn" onClick={() => confirm(`Delete "${book.title}"?`) && run(() => deleteBook(book.id))}>delete</button>
+          {book.status === "to_read" && !book.reading_now && <button className="btn btn-small" onClick={() => run(() => setReadingNow(book))}>start reading</button>}
+          {book.status === "to_read" && book.reading_now && <button className="btn btn-small" onClick={() => run(() => stopReading(book))}>stop reading</button>}
+          {book.status === "to_read" && <button className="btn btn-small" onClick={() => go(`/book/${book.id}/finish`)}>finished it</button>}
+          {book.status === "read" && <button className="btn btn-small" onClick={() => run(() => moveBackToRead(book.id))}>mark as unread</button>}
+          <button className="btn btn-small" onClick={() => confirm(`Delete "${book.title}"?`) && run(() => deleteBook(book.id))}>delete</button>
         </div>
       )}
     </>

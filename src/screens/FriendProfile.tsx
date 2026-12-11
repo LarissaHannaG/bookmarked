@@ -10,14 +10,14 @@ export function FriendProfile({ username }: { username: string }) {
     return { profile, lists, reading };
   }, [username]);
 
-  if (data.error) return <main className="screen"><a className="label label-link" href="#/friends">‹ friends</a><p className="error">{data.error}</p></main>;
+  if (data.error) return <main className="screen"><a className="label label-link" href="#/">‹ your lists</a><p className="error">{data.error}</p></main>;
   if (!data.data) return <main className="screen" />;
   const { profile, lists, reading } = data.data;
   const first = profile.display_name.split(" ")[0].toLowerCase();
 
   return (
     <main className="screen">
-      <div className="top"><a className="label label-link" href="#/friends">‹ friends</a><span className="label">@{profile.username}</span></div>
+      <div className="top"><a className="label label-link" href="#/">‹ your lists</a><span className="label">@{profile.username}</span></div>
       <h1 className="title">{first}'s books</h1>
       <section>
         <span className="label section-label">Reading now</span>

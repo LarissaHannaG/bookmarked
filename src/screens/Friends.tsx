@@ -16,7 +16,10 @@ export function Friends() {
     setError("");
     try {
       if (followingIds.has(p.id)) await unfollow(me.id, p.id);
-      else await follow(me.id, p.id);
+      else {
+        await follow(me.id, p.id);
+        setQ(""); // done searching: clear the results, the friend now shows under "You follow"
+      }
       following.reload();
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));

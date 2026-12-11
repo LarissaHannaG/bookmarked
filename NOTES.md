@@ -33,3 +33,4 @@ One line each is enough.
 - Live (11 Dec): https://larissahannag.github.io/bookmarked/ via GitHub Pages from LarissaHannaG/bookmarked. Commits re-signed with personal email before first push.
 - App icon: Larissa picked option 2 from design/icon-options.html, one striped tomato book on butter.
 - Splash screen: option I (six spines, no line, name under) for iPhone via apple-touch-startup-image, 13 sizes from design/splash.html. App icon changed to the same six spines without the name.
+- Rating texts changed to: meh / it was okay / enjoyed it / loved it / obsessed (old ones felt off). Ratings are stored as 1–5, so existing ratings just show the new words.

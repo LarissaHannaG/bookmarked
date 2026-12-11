@@ -1,10 +1,10 @@
-/** The playful 1–5 rating, one line per point. */
+/** The 1–5 rating, one line per point: how the book left you. */
 export const RATINGS = [
-  "Didn't finish it in spirit",
-  "Had its moments",
-  "Solid read",
-  "Couldn't put it down",
-  "Read it again tomorrow",
+  "meh",
+  "it was okay",
+  "enjoyed it",
+  "loved it",
+  "obsessed",
 ] as const;
 
 export const ratingLabel = (r: number | null) => (r ? RATINGS[r - 1] : null);

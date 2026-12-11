@@ -14,3 +14,13 @@ One line each is enough.
 
 ## Demo
 - [ ] Recorded a 5–10 second clip of the core flow
+- Design: picked C (Cover Story) layout with B's oxblood colours. Tried the big stat number in oxblood; Larissa didn't like it, reverted to black.
+- Tried oxblood as the background on every screen: too extreme. Back to cream, with oxblood only for the finishing moment.
+- Tried an oxblood header band on Home/Stats: too much. Kept the warmer paper (#EADFCB) and just the big italic 'Now reading' in oxblood.
+- Restart (11 Dec): dropped the literary-magazine look and the shelves model. Lists are now the core; playful sans serif look with Cloudy Sky / Merlot / Rose Mist / Butter Cream; striped rectangles instead of covers. Old directions archived in design/archive/.
+- Round 2: picked Pen Pal, but Figtree 800/900 felt too chunky. Asked for a cleaner style, maybe a serif, and gingham backgrounds with white blocks + a yellow/black screen (design/references/gingham-posts.png).
+- Round 3: gingham screens were way too much; Larissa loved only the plain yellow stats screen. Round 4: everything butter yellow + black text, Cloudy Sky as the single highlight.
+- Round 4: liked the layout. Round 5: colours + outlined pill button from a new reference (design/references/wavy-panel.png): off-white screen with a big Cloudy Sky panel with wavy edges.
+- Round 5 (scallop panel) was too much. Round 6: back to Butter; no accent colour at all (black progress bars, outline-only buttons), colour only on the rotating striped books.
+- Book covers: white stripes / black outlines didn't work; picked tonal stripes (two shades of one colour) from six options.
+- Locked in: Butter (yellow + black, Fraunces Soft + Figtree, no accent colour, tonal-stripe books in tomato/sage/merlot/sky/rose/lilac).

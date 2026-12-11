@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bookmarked: three directions (round 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,0..100;1,9..144,100..900,0..100&family=Figtree:wght@400;500;600;700;800;900&family=Gabarito:wght@400;500;600;700;800;900&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --sky:#BAD6FD; --merlot:#570301; --rose:#F5BAD5; --butter:#F7E594; --cream:#FBF5EA; }
+  body { background: #EFE8DA; color: var(--merlot); font-family: Figtree, system-ui, sans-serif; padding: 48px 32px 80px; }
+  .page-head { max-width: 1280px; margin: 0 auto 36px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .page-head h1 { font-weight: 900; font-size: 40px; letter-spacing: -.02em; line-height: 1; }
+  .page-head p { font-size: 14px; font-weight: 500; opacity: .7; }
+  .grid { max-width: 1280px; margin: 0 auto; display: grid; gap: 28px; }
+  .dir { background: var(--card); color: var(--ink); border-radius: 22px; padding: 32px; display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 40px; align-items: start; font-family: var(--font); }
+  @media (max-width: 900px) { .dir { grid-template-columns: 1fr; } }
+  .dir-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+  .dir-name { font-size: 42px; font-weight: 900; letter-spacing: -.03em; line-height: 1; margin: 10px 0 12px; }
+  .dir-idea { font-size: 15.5px; line-height: 1.45; font-weight: 500; }
+  .section-t { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin: 26px 0 10px; padding-top: 14px; border-top: 1.5px dashed currentColor; }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .sw div { height: 46px; border-radius: 12px; border: 1.5px solid rgba(87,3,1,.15); }
+  .sw b { display: block; font-size: 11.5px; font-weight: 700; margin-top: 6px; }
+  .sw span { display: block; font-size: 10.5px; opacity: .7; }
+  .type-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; }
+  .type-row small { font-size: 11px; opacity: .6; white-space: nowrap; font-weight: 500; }
+  .phones { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
+  .phone { width: 300px; height: 640px; border-radius: 36px; overflow: hidden; position: relative; border: 1.5px solid rgba(87,3,1,.12); }
+  .phone-cap { font-size: 12px; font-weight: 600; text-align: center; margin-top: 8px; opacity: .6; }
+  .scr { position: absolute; inset: 0; padding: 44px 20px 20px; display: flex; flex-direction: column; }
+  /* striped "covers" */
+  .cv { flex: 0 0 auto; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--s) 0 5px, var(--b, var(--cream)) 5px 10px); box-shadow: inset 0 0 0 1.5px var(--s); }
+  .cv.sky { --s: var(--sky); } .cv.rose { --s: var(--rose); } .cv.butter { --s: #EFD54A; } .cv.merlot { --s: var(--merlot); }
+  .row { display: flex; align-items: center; }
+  .sp { flex: 1; }
+
+  /* ================= A · Pen Pal ================= */
+  .A { --card:#FBF5EA; --ink:#570301; --font: Figtree, sans-serif; }
+  .A .phone { background: var(--cream); }
+  .A .wm { font-weight: 900; font-size: 15px; letter-spacing: -.02em; }
+  .A .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--merlot); flex: 0 0 auto; }
+  .A h2 { font-weight: 900; font-size: 30px; letter-spacing: -.03em; line-height: 1.05; margin: 16px 0 14px; }
+  .A .box { border: 1.5px dashed var(--merlot); border-radius: 16px; padding: 10px 12px; }
+  .A .box-t { font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+  .A .fr { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .A .fr + .fr { border-top: 1.5px dashed rgba(87,3,1,.25); }
+  .A .fr .n { font-weight: 800; font-size: 13.5px; }
+  .A .fr .b { font-size: 13px; font-weight: 500; opacity: .8; }
+  .A .h3 { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 8px; font-weight: 900; font-size: 18px; letter-spacing: -.02em; }
+  .A .pill { font-weight: 800; font-size: 12.5px; border-radius: 999px; padding: 6px 12px; border: 1.5px solid var(--merlot); }
+  .A .pill.fill { background: var(--merlot); color: var(--cream); }
+  .A .lc { border-radius: 16px; padding: 11px 12px; display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+  .A .lc .t { font-weight: 800; font-size: 15px; }
+  .A .lc .m { font-size: 12.5px; font-weight: 600; opacity: .75; margin-top: 1px; }
+  .A .bar { height: 8px; border-radius: 99px; background: rgba(87,3,1,.12); margin-top: 7px; overflow: hidden; }
+  .A .bar i { display: block; height: 100%; background: var(--merlot); border-radius: 99px; }
+  .A .fan { position: relative; width: 44px; height: 46px; flex: 0 0 auto; }
+  .A .fan .cv { position: absolute; width: 24px; height: 36px; top: 5px; }
+  .A .back { font-weight: 700; font-size: 13.5px; }
+  .A .big-p { font-weight: 900; font-size: 15px; display: flex; justify-content: space-between; }
+  .A .bar.lg { height: 12px; }
+  .A .tabs { display: flex; gap: 6px; margin: 16px 0 6px; }
+  .A .br { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1.5px dashed rgba(87,3,1,.3); }
+  .A .br .t { font-weight: 800; font-size: 15px; }
+  .A .br .a { font-size: 13px; font-weight: 500; opacity: .75; }
+  .A .badge { font-weight: 800; font-size: 11px; background: var(--butter); border-radius: 99px; padding: 3px 8px; display: inline-block; margin-top: 4px; }
+  .A .cta { margin-top: auto; background: var(--merlot); color: var(--cream); border-radius: 999px; padding: 14px; text-align: center; font-weight: 800; font-size: 15px; }
+
+  /* ================= B · Cloud Club ================= */
+  .B { --card:#FFF8EC; --ink:#570301; --font: Gabarito, sans-serif; }
+  .B .phone { background: #FFF8EC; }
+  .B h2 { font-weight: 800; font-size: 38px; letter-spacing: -.03em; line-height: .95; margin: 6px 0 14px; }
+  .B .lbl { font-weight: 700; font-size: 13px; opacity: .7; }
+  .B .friends { display: flex; gap: 12px; margin: 10px 0 18px; }
+  .B .fb { width: 78px; text-align: center; }
+  .B .fb .bub { width: 58px; height: 58px; margin: 0 auto; border-radius: 50%; position: relative; display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+  .B .fb .bub .cv { position: absolute; width: 18px; height: 26px; right: -4px; bottom: -4px; transform: rotate(8deg); background-color: var(--cream); }
+  .B .fb .n { font-weight: 800; font-size: 13px; margin-top: 7px; }
+  .B .fb .b { font-weight: 500; font-size: 11.5px; opacity: .75; line-height: 1.15; }
+  .B .blob { padding: 16px 18px 14px; margin-bottom: 10px; border-radius: 34px 48px 40px 52px / 46px 36px 52px 40px; }
+  .B .blob .t { font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
+  .B .blob .num { font-weight: 900; font-size: 30px; letter-spacing: -.03em; line-height: .9; }
+  .B .blob .num small { font-size: 16px; opacity: .6; }
+  .B .spines { display: flex; gap: 4px; margin-top: 10px; }
+  .B .spines i { width: 14px; height: 22px; border-radius: 3px; border: 1.5px solid var(--merlot); }
+  .B .spines i.r { background: repeating-linear-gradient(90deg, var(--merlot) 0 3px, transparent 3px 6px); }
+  .B .fab { margin-top: auto; align-self: center; background: var(--merlot); color: #FFF8EC; font-weight: 800; font-size: 15px; border-radius: 999px; padding: 13px 22px; }
+  .B .full { background: var(--rose); }
+  .B .seg { display: flex; background: #FFF8EC; border-radius: 999px; padding: 4px; margin: 14px 0 12px; }
+  .B .seg span { flex: 1; text-align: center; font-weight: 800; font-size: 14px; padding: 9px 0; border-radius: 999px; }
+  .B .seg span.on { background: var(--merlot); color: #FFF8EC; }
+  .B .bk { background: #FFF8EC; border-radius: 20px; padding: 10px 12px; display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+  .B .bk .t { font-weight: 800; font-size: 15.5px; }
+  .B .bk .a { font-weight: 500; font-size: 13px; opacity: .75; }
+  .B .bk .now { margin-left: auto; font-weight: 800; font-size: 11px; background: var(--butter); border-radius: 99px; padding: 4px 9px; }
+
+  /* ================= C · Late Night Merlot ================= */
+  .C { --card:#570301; --ink:#FBF0E4; --font: Onest, sans-serif; }
+  .C .sw div { border-color: rgba(251,240,228,.25); }
+  .C .phone { background: var(--merlot); border-color: rgba(251,240,228,.2); color: #FBF0E4; }
+  .C .tick { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .C .tk { display: flex; align-items: center; gap: 9px; background: var(--butter); color: var(--merlot); border-radius: 999px; padding: 6px 12px 6px 6px; font-size: 13px; font-weight: 500; }
+  .C .tk:nth-child(2) { background: var(--sky); } .C .tk:nth-child(3) { background: var(--rose); }
+  .C .tk b { font-weight: 800; }
+  .C .tk .cv { width: 16px; height: 22px; --b: var(--merlot); box-shadow: none; }
+  .C .tk .cv { background: repeating-linear-gradient(90deg, var(--merlot) 0 3px, transparent 3px 6px); }
+  .C h2 { font-weight: 800; font-size: 34px; letter-spacing: -.03em; line-height: 1; margin: 22px 0 4px; }
+  .C .lst { margin-top: 14px; }
+  .C .lst .hd { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 15px; }
+  .C .lst .hd span { font-weight: 800; font-size: 13px; color: var(--butter); }
+  .C .shelf { display: flex; align-items: end; gap: 4px; margin-top: 7px; padding-bottom: 4px; border-bottom: 2px solid rgba(251,240,228,.85); }
+  .C .shelf i { width: 17px; border-radius: 3px 3px 0 0; }
+  .C .shelf i.r { background: repeating-linear-gradient(90deg, var(--c) 0 4px, var(--merlot) 4px 7px); box-shadow: inset 0 0 0 1.5px var(--c); }
+  .C .shelf i.u { border: 1.5px dashed rgba(251,240,228,.55); border-bottom: 0; }
+  .C .nav { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; }
+  .C .nav .add { background: #FBF0E4; color: var(--merlot); border-radius: 999px; padding: 11px 16px; font-weight: 800; }
+  .C .tabs2 { display: flex; gap: 18px; margin: 18px 0 14px; font-weight: 800; font-size: 16px; }
+  .C .tabs2 span { opacity: .5; padding-bottom: 4px; }
+  .C .tabs2 span.on { opacity: 1; border-bottom: 3px solid var(--butter); }
+  .C .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; }
+  .C .g3 .cv { display: block; width: 100%; height: 108px; border-radius: 6px; --b: var(--merlot); box-shadow: inset 0 0 0 2px var(--s); }
+  .C .g3 .cv.merlot { --s:#FBF0E4; }
+  .C .g3 .t { font-weight: 700; font-size: 12.5px; margin-top: 6px; line-height: 1.15; }
+  .C .g3 .a { font-size: 11.5px; opacity: .65; }
+  .C .now { position: relative; }
+  .C .now::after { content: "Reading"; position: absolute; top: -7px; left: 50%; transform: translateX(-50%) rotate(-4deg); background: var(--butter); color: var(--merlot); font-weight: 800; font-size: 10px; border-radius: 99px; padding: 3px 7px; }
+
+  /* ================= G · Pen Pal Gingham ================= */
+  .G { --card:#FFFDF8; --ink:#1C1917; --font: Figtree, sans-serif; outline: 2px solid var(--merlot); outline-offset: 6px; }
+  .G .dir-name { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 72; font-weight: 380; letter-spacing: -.02em; color: var(--merlot); }
+  .G .serif { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 48; font-weight: 380; letter-spacing: -.015em; }
+  .G .phone { border-color: rgba(28,25,23,.12); }
+  .G .ging { --g: var(--rose); background-color: #FFFDF8;
+     background-image: linear-gradient(90deg, color-mix(in srgb, var(--g) 55%, transparent) 50%, transparent 50%), linear-gradient(color-mix(in srgb, var(--g) 55%, transparent) 50%, transparent 50%);
+     background-size: 26px 26px; }
+  .G .ging.sky { --g: #9EC3FA; } .G .ging.butter { --g: #F4DC6A; } .G .ging.merlot { --g: #8A2A22; }
+  .G .scr { padding: 40px 16px 18px; gap: 18px; }
+  .G .blk { background: #FFFDF8; border-radius: 4px; padding: 16px 16px 12px; position: relative; color: var(--ink); }
+  .G .cap { font-family: Figtree, sans-serif; font-weight: 600; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: #6B625B; }
+  .G .hi { font-size: 30px; line-height: 1; color: var(--merlot); margin: 4px 0 10px; }
+  .G .fr { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(28,25,23,.14); font-size: 13.5px; }
+  .G .av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 11.5px; color: var(--merlot); flex: 0 0 auto; }
+  .G .fr b { font-weight: 600; }
+  .G .fr .bk { color: #6B625B; }
+  .G .lr { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(28,25,23,.14); }
+  .G .lr .t { font-size: 18px; line-height: 1.1; color: var(--ink); }
+  .G .lr .m { font-size: 12px; color: #6B625B; margin-top: 2px; }
+  .G .bar { height: 4px; border-radius: 99px; margin-top: 6px; overflow: hidden; background: color-mix(in srgb, var(--g) 70%, transparent); }
+  .G .bar i { display: block; height: 100%; background: var(--merlot); border-radius: 99px; }
+  .G .fan { position: relative; width: 36px; height: 38px; flex: 0 0 auto; }
+  .G .fan .cv { position: absolute; width: 20px; height: 30px; top: 4px; }
+  .G .btn { margin-top: auto; align-self: center; background: var(--merlot); color: #FFFDF8; border-radius: 999px; padding: 12px 22px; font-weight: 600; font-size: 14px; letter-spacing: .01em; }
+  .G .sticker { position: absolute; top: -20px; right: 14px; transform: rotate(8deg); }
+  .G .title { font-size: 32px; line-height: 1; color: var(--merlot); margin: 6px 0 12px; }
+  .G .tabs { display: flex; gap: 18px; margin: 16px 0 4px; }
+  .G .tabs span { font-weight: 600; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; padding-bottom: 5px; color: #8B8279; }
+  .G .tabs span.on { color: var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .G .br { display: flex; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid rgba(28,25,23,.14); }
+  .G .br .t { font-size: 17px; line-height: 1.1; }
+  .G .br .a { font-size: 12.5px; color: #6B625B; margin-top: 2px; }
+  .G .badge { font-weight: 600; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; background: var(--butter); border-radius: 99px; padding: 3px 8px; display: inline-block; margin-top: 5px; color: var(--ink); }
+  .G .yellow { background: #F7E594; color: #1C1917; }
+  .G .yellow .scr { padding: 44px 22px 22px; }
+  .G .huge { font-size: 112px; line-height: .85; letter-spacing: -.04em; margin-top: 18px; }
+  .G .yl { font-size: 28px; line-height: 1.05; margin-top: 6px; }
+  .G .rows { margin-top: 22px; }
+  .G .rw { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid #1C1917; }
+  .G .rw .cap { color: #1C1917; }
+  .G .rw .v { font-size: 20px; }
+  .G .bars { display: flex; align-items: end; gap: 5px; height: 56px; margin-top: 18px; }
+  .G .bars i { flex: 1; background: #1C1917; border-radius: 2px 2px 0 0; }
+  .G .bars i.on { background: var(--merlot); }
+  .G .bm { display: flex; gap: 5px; font-size: 8.5px; font-weight: 600; margin-top: 4px; }
+  .G .bm span { flex: 1; text-align: center; }
+
+  /* ================= Y · Butter ================= */
+  .Y { --card:#FFFDF8; --ink:#1C1917; --font: Figtree, sans-serif; outline: 2px solid #1C1917; outline-offset: 6px; }
+  .Y .sw div { border-color: rgba(28,25,23,.25); }
+  .Y .section-t { border-top: 1px solid #1C1917; }
+  .Y .dir-name, .Y .serif { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 48; font-weight: 380; letter-spacing: -.015em; }
+  .Y .dir-name { font-size: 46px; }
+  .Y .phone { background: #F7E594; color: #1C1917; border-color: rgba(28,25,23,.25); }
+  .Y .scr { padding: 44px 22px 22px; }
+  .Y .cap { font-weight: 600; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; }
+  .Y .hi { font-size: 36px; line-height: 1; margin: 14px 0 22px; }
+  .Y .sec { border-bottom: 1px solid #1C1917; padding-bottom: 7px; }
+  .Y .fr { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(28,25,23,.3); font-size: 13.5px; }
+  .Y .av { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #1C1917; display: grid; place-items: center; font-weight: 600; font-size: 10.5px; flex: 0 0 auto; }
+  .Y .fr b { font-weight: 600; }
+  .Y .fr .serif { font-size: 15px; }
+  .Y .cv { --b: color-mix(in srgb, var(--s) 55%, #fff); box-shadow: none; border-radius: 3px; }
+  .Y .c1 { --s:#E2553A; } .Y .c2 { --s:#8FB996; } .Y .c3 { --s:#570301; } .Y .c4 { --s:#BAD6FD; } .Y .c5 { --s:#F5BAD5; } .Y .c6 { --s:#B9A4E0; } .Y .c7 { --s:#F0A04B; } .Y .c8 { --s:#1C1917; }
+  .Y .lr { padding: 11px 0 12px; border-bottom: 1px solid rgba(28,25,23,.3); }
+  .Y .lr .t { font-size: 20px; line-height: 1.1; }
+  .Y .lr .m { font-size: 12.5px; }
+  .Y .bar { height: 8px; border-radius: 99px; border: 1px solid #1C1917; margin-top: 8px; overflow: hidden; }
+  .Y .bar i { display: block; height: 100%; background: #1C1917; }
+  .Y .btn { margin-top: auto; align-self: center; background: none; color: #1C1917; border: 1px solid #1C1917; border-radius: 999px; padding: 10px 22px; font-weight: 500; font-size: 14px; }
+  .Y .title { font-size: 38px; line-height: 1; margin: 14px 0 12px; }
+  .Y .tabs { display: flex; gap: 18px; margin: 18px 0 2px; border-bottom: 1px solid #1C1917; }
+  .Y .tabs span { font-weight: 600; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding-bottom: 7px; opacity: .5; }
+  .Y .tabs span.on { opacity: 1; box-shadow: inset 0 -2px 0 #1C1917; }
+  .Y .br { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(28,25,23,.3); }
+  .Y .br .t { font-size: 17px; line-height: 1.1; }
+  .Y .br .a { font-size: 12.5px; opacity: .75; margin-top: 2px; }
+  .Y .badge { font-weight: 600; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; background: none; border: 1px solid #1C1917; border-radius: 99px; padding: 2px 8px; display: inline-block; margin-top: 5px; }
+  .Y .huge { font-size: 112px; line-height: .85; letter-spacing: -.04em; margin-top: 18px; }
+  .Y .yl { font-size: 28px; line-height: 1.05; margin-top: 6px; }
+  .Y .bars { display: flex; align-items: end; gap: 5px; height: 56px; margin-top: 26px; }
+  .Y .bars i { flex: 1; background: #1C1917; border-radius: 2px 2px 0 0; }
+  .Y .bars i.on { background: #1C1917; }
+  .Y .bm span.on { text-decoration: underline; text-underline-offset: 2px; }
+  .Y .bm { display: flex; gap: 5px; font-size: 8.5px; font-weight: 600; margin-top: 4px; }
+  .Y .bm span { flex: 1; text-align: center; }
+  .Y .rows { margin-top: 22px; border-top: 1px solid #1C1917; }
+  .Y .rw { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid #1C1917; }
+  .Y .rw .v { font-size: 20px; }
+
+  /* ================= Z · Scallop ================= */
+  .Z { --card:#F3EFE8; --ink:#1C1917; --font: Figtree, sans-serif; outline: 2px solid #1C1917; outline-offset: 6px; }
+  .Z .sw div { border-color: rgba(28,25,23,.2); }
+  .Z .section-t { border-top: 1px solid rgba(28,25,23,.4); }
+  .Z .dir-name, .Z .serif { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 48; font-weight: 380; letter-spacing: -.015em; }
+  .Z .dir-name { font-size: 46px; }
+  .Z .phone { background: #F3EFE8; color: #1C1917; border-color: rgba(28,25,23,.18); }
+  .Z .scr { padding: 52px 30px 22px; }
+  .Z .wave { position: relative; isolation: isolate; flex: 1; padding: 10px 6px 6px; display: flex; flex-direction: column; }
+  .Z .wave > svg.shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; }
+  .Z .star { position: absolute; top: -30px; left: -28px; z-index: 2; transform: rotate(-12deg); }
+  .Z .cap { font-weight: 600; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; }
+  .Z .hi { font-size: 34px; line-height: 1; margin: 10px 0 18px; }
+  .Z .sec { border-bottom: 1px solid #1C1917; padding-bottom: 6px; }
+  .Z .fr { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-bottom: 1px solid rgba(28,25,23,.25); font-size: 13px; }
+  .Z .av { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #1C1917; display: grid; place-items: center; font-weight: 600; font-size: 10px; flex: 0 0 auto; }
+  .Z .fr b { font-weight: 600; }
+  .Z .fr .serif { font-size: 14.5px; }
+  .Z .cv { --b: #FFFDF8; }
+  .Z .cv.mer { --s:#570301; } .Z .cv.pk { --s:#EE8FBD; } .Z .cv.ink { --s:#1C1917; }
+  .Z .lr { padding: 9px 0 10px; border-bottom: 1px solid rgba(28,25,23,.25); }
+  .Z .lr .t { font-size: 19px; line-height: 1.1; }
+  .Z .lr .m { font-size: 12px; }
+  .Z .bar { height: 7px; border-radius: 99px; border: 1px solid #1C1917; margin-top: 7px; overflow: hidden; background: rgba(255,253,248,.55); }
+  .Z .bar i { display: block; height: 100%; background: #570301; }
+  .Z .btn { align-self: center; margin-top: 26px; border: 1px solid #1C1917; border-radius: 999px; padding: 8px 18px; font-size: 13.5px; font-weight: 500; display: inline-flex; gap: 8px; align-items: center; }
+  .Z .title { font-size: 34px; line-height: 1; margin: 10px 0 12px; }
+  .Z .tabs { display: flex; gap: 18px; margin: 16px 0 2px; border-bottom: 1px solid #1C1917; }
+  .Z .tabs span { font-weight: 600; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding-bottom: 7px; opacity: .5; }
+  .Z .tabs span.on { opacity: 1; box-shadow: inset 0 -3px 0 #570301; }
+  .Z .br { display: flex; gap: 11px; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(28,25,23,.25); }
+  .Z .br .t { font-size: 16.5px; line-height: 1.1; }
+  .Z .br .a { font-size: 12px; opacity: .75; margin-top: 2px; }
+  .Z .badge { font-weight: 600; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; background: #F5BAD5; border-radius: 99px; padding: 3px 8px; display: inline-block; margin-top: 5px; }
+  .Z .huge { font-size: 100px; line-height: .85; letter-spacing: -.04em; margin-top: 12px; }
+  .Z .yl { font-size: 25px; line-height: 1.05; margin-top: 6px; }
+  .Z .bars { display: flex; align-items: end; gap: 4px; height: 52px; margin-top: 22px; }
+  .Z .bars i { flex: 1; background: #1C1917; border-radius: 2px 2px 0 0; }
+  .Z .bars i.on { background: #570301; }
+  .Z .bm { display: flex; gap: 4px; font-size: 8px; font-weight: 600; margin-top: 4px; }
+  .Z .bm span { flex: 1; text-align: center; }
+  .Z .rows { margin-top: 18px; border-top: 1px solid #1C1917; }
+  .Z .rw { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #1C1917; }
+  .Z .rw .v { font-size: 19px; }
+
+  /* ===== cover options ===== */
+  .CO { background:#F7E594; color:#1C1917; border-radius: 22px; padding: 32px; font-family: Figtree, sans-serif; }
+  .CO h2 { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 48; font-weight: 380; font-size: 40px; letter-spacing: -.015em; }
+  .CO .sub { font-size: 14.5px; margin: 6px 0 24px; }
+  .CO .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 26px 40px; }
+  .CO .opt { border-top: 1px solid #1C1917; padding-top: 12px; }
+  .CO .on { font-weight: 600; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+  .CO .ot { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 48; font-weight: 380; font-size: 22px; margin: 2px 0 2px; }
+  .CO .od { font-size: 13px; opacity: .8; margin-bottom: 12px; }
+  .CO .shelf { display: flex; gap: 9px; align-items: end; }
+  .CO .b { width: 32px; height: 46px; flex: 0 0 auto; }
+  .CO .br { display: flex; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid rgba(28,25,23,.3); margin-top: 10px; border-top: 1px solid rgba(28,25,23,.3); }
+  .CO .br .t { font-family: Fraunces, serif; font-variation-settings: "SOFT" 100, "opsz" 48; font-weight: 380; font-size: 17px; }
+  .CO .br .a { font-size: 12.5px; opacity: .75; }
+  .CO .k1 { --s:#E2553A; } .CO .k2 { --s:#8FB996; } .CO .k3 { --s:#570301; } .CO .k4 { --s:#BAD6FD; } .CO .k5 { --s:#F5BAD5; } .CO .k6 { --s:#B9A4E0; } .CO .k7 { --s:#F0A04B; } .CO .k8 { --s:#1C1917; }
+  /* 1 tonal stripes */
+  .CO .o1 { border-radius: 3px; background: repeating-linear-gradient(90deg, var(--s) 0 5px, color-mix(in srgb, var(--s) 55%, #fff) 5px 10px); }
+  /* 2 solid + white spine line */
+  .CO .o2 { border-radius: 2px 4px 4px 2px; background: linear-gradient(90deg, transparent 4px, rgba(255,253,248,.85) 4px 6px, transparent 6px), var(--s); }
+  /* 3 solid with stripe band */
+  .CO .o3 { border-radius: 3px; background: linear-gradient(transparent 62%, #FFFDF8 62% 66%, transparent 66% 72%, #FFFDF8 72% 76%, transparent 76%), var(--s); }
+  /* 4 diagonal stripes on white card */
+  .CO .o4 { border-radius: 3px; background: repeating-linear-gradient(135deg, var(--s) 0 4px, #FFFDF8 4px 8px); }
+  /* 5 horizontal pinstripes on colour */
+  .CO .o5 { border-radius: 3px; background: repeating-linear-gradient(0deg, var(--s) 0 4px, color-mix(in srgb, var(--s) 70%, #fff) 4px 5px); }
+  /* 6 white card, colour stripes inset with margin */
+  .CO .o6 { border-radius: 3px; background: #FFFDF8; position: relative; }
+  .CO .o6::after { content:""; position:absolute; inset: 4px; background: repeating-linear-gradient(90deg, var(--s) 0 3px, transparent 3px 6px); }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>bookmarked · round 6</h1>
+  <p>Newest on top · earlier rounds below for comparison</p>
+</header>
+
+<div class="grid">
+
+<!-- ======================= Cover options ======================= -->
+<section class="CO">
+  <h2>book covers: six options</h2>
+  <p class="sub">Same eight colours in each, shown on the yellow as a row and inside a list row.</p>
+  <div class="opts">
+    <div class="opt"><div class="on">Option 1</div><div class="ot">Tonal stripes</div><div class="od">Stripes in two shades of the same colour, no white, so each book reads as one solid shape.</div>
+      <div class="shelf"><span class="b o1 k1"></span><span class="b o1 k2"></span><span class="b o1 k3"></span><span class="b o1 k4"></span><span class="b o1 k5"></span><span class="b o1 k6"></span><span class="b o1 k7"></span><span class="b o1 k8"></span></div>
+      <div class="br"><span class="b o1 k6"></span><div><div class="t">Middlemarch</div><div class="a">George Eliot</div></div></div>
+    </div>
+    <div class="opt"><div class="on">Option 2</div><div class="ot">Solid with a spine line</div><div class="od">One flat colour per book and a thin white line near the left edge, like a real book spine.</div>
+      <div class="shelf"><span class="b o2 k1"></span><span class="b o2 k2"></span><span class="b o2 k3"></span><span class="b o2 k4"></span><span class="b o2 k5"></span><span class="b o2 k6"></span><span class="b o2 k7"></span><span class="b o2 k8"></span></div>
+      <div class="br"><span class="b o2 k6"></span><div><div class="t">Middlemarch</div><div class="a">George Eliot</div></div></div>
+    </div>
+    <div class="opt"><div class="on">Option 3</div><div class="ot">Solid with a stripe band</div><div class="od">Flat colour with two thin white stripes across the lower part, like a label on a cover.</div>
+      <div class="shelf"><span class="b o3 k1"></span><span class="b o3 k2"></span><span class="b o3 k3"></span><span class="b o3 k4"></span><span class="b o3 k5"></span><span class="b o3 k6"></span><span class="b o3 k7"></span><span class="b o3 k8"></span></div>
+      <div class="br"><span class="b o3 k6"></span><div><div class="t">Middlemarch</div><div class="a">George Eliot</div></div></div>
+    </div>
+    <div class="opt"><div class="on">Option 4</div><div class="ot">Diagonal stripes</div><div class="od">Diagonal colour-and-white stripes, a bit more candy-like and playful.</div>
+      <div class="shelf"><span class="b o4 k1"></span><span class="b o4 k2"></span><span class="b o4 k3"></span><span class="b o4 k4"></span><span class="b o4 k5"></span><span class="b o4 k6"></span><span class="b o4 k7"></span><span class="b o4 k8"></span></div>
+      <div class="br"><span class="b o4 k6"></span><div><div class="t">Middlemarch</div><div class="a">George Eliot</div></div></div>
+    </div>
+    <div class="opt"><div class="on">Option 5</div><div class="ot">Fine horizontal lines</div><div class="od">Mostly solid colour with very fine lighter lines running across, like linen.</div>
+      <div class="shelf"><span class="b o5 k1"></span><span class="b o5 k2"></span><span class="b o5 k3"></span><span class="b o5 k4"></span><span class="b o5 k5"></span><span class="b o5 k6"></span><span class="b o5 k7"></span><span class="b o5 k8"></span></div>
+      <div class="br"><span class="b o5 k6"></span><div><div class="t">Middlemarch</div><div class="a">George Eliot</div></div></div>
+    </div>
+    <div class="opt"><div class="on">Option 6</div><div class="ot">White card, coloured stripes</div><div class="od">A small white card with coloured stripes inside and a white border, so books stand out from the yellow.</div>
+      <div class="shelf"><span class="b o6 k1"></span><span class="b o6 k2"></span><span class="b o6 k3"></span><span class="b o6 k4"></span><span class="b o6 k5"></span><span class="b o6 k6"></span><span class="b o6 k7"></span><span class="b o6 k8"></span></div>
+      <div class="br"><span class="b o6 k6"></span><div><div class="t">Middlemarch</div><div class="a">George Eliot</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================= Y ======================= -->
+<section class="dir Y">
+  <div>
+    <div class="dir-label" style="opacity:.75">Round 6 · Butter, tweaked</div>
+    <div class="dir-name">Butter</div>
+    <p class="dir-idea">Every screen is plain butter yellow with black text, a soft lowercase serif for headings and thin black lines between rows. No accent colour: progress bars are solid black, buttons are black outlines. The only colour besides yellow and black is on the striped books, which rotate through a set of colours.</p>
+    <div class="section-t">Palette</div>
+    <div class="swatches">
+      <div class="sw"><div style="background:#F7E594"></div><b>Butter</b><span>#F7E594</span></div>
+      <div class="sw"><div style="background:#1C1917"></div><b>Ink</b><span>#1C1917</span></div>
+          </div>
+    <div class="section-t">Book colours (rotate)</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <span class="cv c1" style="width:30px;height:44px"></span><span class="cv c2" style="width:30px;height:44px"></span><span class="cv c3" style="width:30px;height:44px"></span><span class="cv c4" style="width:30px;height:44px"></span><span class="cv c5" style="width:30px;height:44px"></span><span class="cv c6" style="width:30px;height:44px"></span>
+    </div>
+    <div style="font-size:10.5px;opacity:.7;margin-top:6px;line-height:1.5">Tomato #E2553A · Sage #8FB996 · Merlot #570301 · Sky #BAD6FD · Rose #F5BAD5 · Lilac #B9A4E0</div>
+    <div class="section-t">Type · Fraunces Soft + Figtree</div>
+    <div class="type-row"><span class="serif" style="font-size:34px">hi larissa,</span><small>Fraunces Soft 380 · 28–38</small></div>
+    <div class="type-row"><span class="serif" style="font-size:19px">Literary classics</span><small>Fraunces Soft 380 · 15–20</small></div>
+    <div class="type-row"><span style="font-size:13.5px">4 of 9 read</span><small>Figtree 400/600 · 13</small></div>
+    <div class="type-row"><span style="font-weight:600;font-size:10px;letter-spacing:.16em">FRIENDS READING NOW</span><small>Figtree 600 caps · 10</small></div>
+  </div>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="cap">bookmarked</div>
+        <div class="hi serif">hi larissa,</div>
+        <div class="cap sec">Friends reading now</div>
+        <div class="fr"><span class="av">M</span><span><b>Mia</b> · <span class="serif">Intermezzo</span></span><span class="sp"></span><span class="cv c1" style="width:14px;height:20px"></span></div>
+        <div class="fr"><span class="av">J</span><span><b>Jonas</b> · <span class="serif">The Hobbit</span></span><span class="sp"></span><span class="cv c2" style="width:14px;height:20px"></span></div>
+        <div class="fr"><span class="av">S</span><span><b>Sara</b> · <span class="serif">Piranesi</span></span><span class="sp"></span><span class="cv c3" style="width:14px;height:20px"></span></div>
+        <div class="cap sec" style="margin-top:24px">Your lists</div>
+        <div class="lr"><div class="row"><span class="t serif">Literary classics</span><span class="sp"></span><span class="m">4 of 9</span></div><div class="bar"><i style="width:44%"></i></div></div>
+        <div class="lr"><div class="row"><span class="t serif">Fun books</span><span class="sp"></span><span class="m">9 of 14</span></div><div class="bar"><i style="width:64%"></i></div></div>
+        <div class="lr"><div class="row"><span class="t serif">Book club 2026</span><span class="sp"></span><span class="m">6 of 8</span></div><div class="bar"><i style="width:75%"></i></div></div>
+        <div class="btn">+ new list</div>
+      </div></div>
+      <div class="phone-cap">Start page</div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="cap">‹ your lists</div>
+        <div class="title serif">literary classics</div>
+        <div class="row" style="font-size:13px">4 of 9 read<span class="sp"></span>44%</div>
+        <div class="bar"><i style="width:44%"></i></div>
+        <div class="tabs"><span class="on">To read · 5</span><span>Read · 4</span></div>
+        <div class="br"><span class="cv c6" style="width:28px;height:40px"></span><div><div class="t serif">Middlemarch</div><div class="a">George Eliot</div><span class="badge">Reading now</span></div></div>
+        <div class="br"><span class="cv c4" style="width:28px;height:40px"></span><div><div class="t serif">Anna Karenina</div><div class="a">Leo Tolstoy</div></div></div>
+        <div class="br"><span class="cv c2" style="width:28px;height:40px"></span><div><div class="t serif">Jane Eyre</div><div class="a">Charlotte Brontë</div></div></div>
+        <div class="br"><span class="cv c5" style="width:28px;height:40px"></span><div><div class="t serif">The Leopard</div><div class="a">G. T. di Lampedusa</div></div></div>
+        <div class="btn">+ add a book</div>
+      </div></div>
+      <div class="phone-cap">Inside a list</div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="cap">bookmarked · stats 2026</div>
+        <div class="huge serif">31</div>
+        <div class="yl serif">books read this year.</div>
+        <div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:15%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:30%"></i><i style="height:15%"></i><i style="height:45%"></i><i style="height:30%"></i><i class="on" style="height:60%"></i></div>
+        <div class="bm"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span class="on">D</span></div>
+        <div class="rows">
+          <div class="rw"><span class="cap">This month</span><span class="v serif">4 books</span></div>
+          <div class="rw"><span class="cap">Average per book</span><span class="v serif">12 days</span></div>
+        </div>
+      </div></div>
+      <div class="phone-cap">Stats</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================= Z ======================= -->
+<section class="dir Z">
+  <div>
+    <div class="dir-label" style="opacity:.75">Round 5 · Butter's layout, new colours</div>
+    <div class="dir-name">Scallop</div>
+    <p class="dir-idea">An off-white screen with one big Cloudy Sky panel with wavy edges that holds everything. Black text and a soft serif as before; merlot and pink only as small accents (the asterisk sticker, progress, the "reading now" tag). Buttons are thin outlined pills sitting below the panel.</p>
+    <div class="section-t">Palette</div>
+    <div class="swatches">
+      <div class="sw"><div style="background:#F3EFE8"></div><b>Linen</b><span>#F3EFE8</span></div>
+      <div class="sw"><div style="background:#BAD6FD"></div><b>Cloudy Sky</b><span>#BAD6FD</span></div>
+      <div class="sw"><div style="background:#1C1917"></div><b>Ink</b><span>#1C1917</span></div>
+      <div class="sw"><div style="background:#570301"></div><b>Merlot</b><span>#570301</span></div>
+      <div class="sw"><div style="background:#F5BAD5"></div><b>Rose Mist</b><span>#F5BAD5</span></div>
+    </div>
+    <div class="section-t">Type · Fraunces Soft + Figtree</div>
+    <div class="type-row"><span class="serif" style="font-size:34px">hi larissa,</span><small>Fraunces Soft 380 · 25–34</small></div>
+    <div class="type-row"><span class="serif" style="font-size:19px">Literary classics</span><small>Fraunces Soft 380 · 15–19</small></div>
+    <div class="type-row"><span style="font-size:13.5px">4 of 9 read</span><small>Figtree 400/500 · 13</small></div>
+    <div class="section-t">Button</div>
+    <span class="btn" style="margin-top:4px">new list <svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="#1C1917" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="wave">
+          <svg class="star" width="62" height="62" viewBox="0 0 62 62"><g stroke-linecap="round"><g stroke="#F5BAD5" stroke-width="22"><path d="M31 9v44M12 20l38 22M12 42l38-22"/></g><g stroke="#570301" stroke-width="9"><path d="M31 9v44M12 20l38 22M12 42l38-22"/></g></g></svg>
+          <div class="cap" style="text-align:right">bookmarked</div>
+          <div class="hi serif">hi larissa,</div>
+          <div class="cap sec">Friends reading now</div>
+          <div class="fr"><span class="av">M</span><span><b>Mia</b> · <span class="serif">Intermezzo</span></span><span class="sp"></span><span class="cv pk" style="width:13px;height:19px"></span></div>
+          <div class="fr"><span class="av">J</span><span><b>Jonas</b> · <span class="serif">The Hobbit</span></span><span class="sp"></span><span class="cv mer" style="width:13px;height:19px"></span></div>
+          <div class="fr"><span class="av">S</span><span><b>Sara</b> · <span class="serif">Piranesi</span></span><span class="sp"></span><span class="cv ink" style="width:13px;height:19px"></span></div>
+          <div class="cap sec" style="margin-top:20px">Your lists</div>
+          <div class="lr"><div class="row"><span class="t serif">Literary classics</span><span class="sp"></span><span class="m">4 of 9</span></div><div class="bar"><i style="width:44%"></i></div></div>
+          <div class="lr"><div class="row"><span class="t serif">Fun books</span><span class="sp"></span><span class="m">9 of 14</span></div><div class="bar"><i style="width:64%"></i></div></div>
+          <div class="lr" style="border:0"><div class="row"><span class="t serif">Book club 2026</span><span class="sp"></span><span class="m">6 of 8</span></div><div class="bar"><i style="width:75%"></i></div></div>
+        </div>
+        <span class="btn">new list <svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="#1C1917" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div></div>
+      <div class="phone-cap">Start page</div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="wave">
+          <div class="cap">‹ your lists</div>
+          <div class="title serif">literary classics</div>
+          <div class="row" style="font-size:12.5px">4 of 9 read<span class="sp"></span>44%</div>
+          <div class="bar"><i style="width:44%"></i></div>
+          <div class="tabs"><span class="on">To read · 5</span><span>Read · 4</span></div>
+          <div class="br"><span class="cv pk" style="width:26px;height:38px"></span><div><div class="t serif">Middlemarch</div><div class="a">George Eliot</div><span class="badge">Reading now</span></div></div>
+          <div class="br"><span class="cv mer" style="width:26px;height:38px"></span><div><div class="t serif">Anna Karenina</div><div class="a">Leo Tolstoy</div></div></div>
+          <div class="br"><span class="cv ink" style="width:26px;height:38px"></span><div><div class="t serif">Jane Eyre</div><div class="a">Charlotte Brontë</div></div></div>
+          <div class="br" style="border:0"><span class="cv pk" style="width:26px;height:38px"></span><div><div class="t serif">The Leopard</div><div class="a">G. T. di Lampedusa</div></div></div>
+        </div>
+        <span class="btn">add a book <svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="#1C1917" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div></div>
+      <div class="phone-cap">Inside a list</div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="wave">
+          <div class="cap">stats · 2026</div>
+          <div class="huge serif">31</div>
+          <div class="yl serif">books read this year.</div>
+          <div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:15%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:30%"></i><i style="height:15%"></i><i style="height:45%"></i><i style="height:30%"></i><i class="on" style="height:60%"></i></div>
+          <div class="bm"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+          <div class="rows">
+            <div class="rw"><span class="cap">This month</span><span class="v serif">4 books</span></div>
+            <div class="rw" style="border:0"><span class="cap">Average per book</span><span class="v serif">12 days</span></div>
+          </div>
+        </div>
+        <span class="btn">back to lists <svg width="13" height="10" viewBox="0 0 13 10"><path d="M1 5h11M8 1l4 4-4 4" fill="none" stroke="#1C1917" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div></div>
+      <div class="phone-cap">Stats</div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- ======================= G ======================= -->
+<section class="dir G">
+  <div>
+    <div class="dir-label">Round 3 · Pen Pal, cleaner, with gingham</div>
+    <div class="dir-name">Pen Pal, gingham</div>
+    <p class="dir-idea">Pen Pal's paper-and-ink feel with lighter type: a soft serif for headings in lowercase, a light sans for everything else. Each screen sits on a gingham pattern in the list's colour with white blocks on top, and the stats page is plain butter yellow with black text.</p>
+    <div class="section-t">Palette</div>
+    <div class="swatches">
+      <div class="sw"><div style="background:#FFFDF8"></div><b>Paper</b><span>#FFFDF8</span></div>
+      <div class="sw"><div style="background:#1C1917"></div><b>Ink</b><span>#1C1917</span></div>
+      <div class="sw"><div style="background:#570301"></div><b>Merlot</b><span>#570301</span></div>
+      <div class="sw"><div style="background:#F5BAD5"></div><b>Rose Mist</b><span>#F5BAD5</span></div>
+      <div class="sw"><div style="background:#BAD6FD"></div><b>Cloudy Sky</b><span>#BAD6FD</span></div>
+    </div>
+    <div class="swatches" style="margin-top:8px">
+      <div class="sw"><div style="background:#F7E594"></div><b>Butter</b><span>#F7E594</span></div>
+      <div class="sw"><div class="ging" style="--g:#F5BAD5"></div><b>Gingham</b><span>any colour</span></div>
+    </div>
+    <div class="section-t">Type · Fraunces Soft + Figtree</div>
+    <div class="type-row"><span class="serif" style="font-size:32px;color:#570301">hi larissa,</span><small>Fraunces Soft 380 · 28–32</small></div>
+    <div class="type-row"><span class="serif" style="font-size:18px">Literary classics</span><small>Fraunces Soft 380 · 17–18</small></div>
+    <div class="type-row"><span style="font-size:13.5px">Mia is reading Intermezzo</span><small>Figtree 400/600 · 13</small></div>
+    <div class="type-row"><span class="cap" style="font-family:Figtree;font-weight:600;font-size:10px;letter-spacing:.16em">FRIENDS READING NOW</span><small>Figtree 600 caps · 10</small></div>
+  </div>
+  <div class="phones">
+    <div>
+      <div class="phone ging"><div class="scr">
+        <div class="blk" style="margin-top:10px">
+          <svg class="sticker" width="58" height="44" viewBox="0 0 58 44"><path d="M29 10c-7-6-16-7-25-5v31c9-2 18-1 25 5 7-6 16-7 25-5V5c-9-2-18-1-25 5z" fill="#F7E594" stroke="#570301" stroke-width="2" stroke-linejoin="round"/><path d="M29 10v31" stroke="#570301" stroke-width="2"/><path d="M10 13c5-1 9 0 13 2M10 19c5-1 9 0 13 2M35 15c4-2 8-3 13-2M35 21c4-2 8-3 13-2" stroke="#570301" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+          <div class="cap">bookmarked</div>
+          <div class="hi serif">hi larissa,</div>
+          <div class="cap" style="margin-bottom:6px">Friends reading now</div>
+          <div class="fr"><span class="av" style="background:var(--sky)">M</span><span><b>Mia</b> <span class="bk">· Intermezzo</span></span><span class="sp"></span><span class="cv rose" style="width:14px;height:20px"></span></div>
+          <div class="fr"><span class="av" style="background:var(--butter)">J</span><span><b>Jonas</b> <span class="bk">· The Hobbit</span></span><span class="sp"></span><span class="cv sky" style="width:14px;height:20px"></span></div>
+          <div class="fr"><span class="av" style="background:var(--rose)">S</span><span><b>Sara</b> <span class="bk">· Piranesi</span></span><span class="sp"></span><span class="cv merlot" style="width:14px;height:20px"></span></div>
+        </div>
+        <div class="blk">
+          <div class="cap" style="margin-bottom:6px">Your lists</div>
+          <div class="lr" style="--g:#BAD6FD"><div class="fan"><span class="cv merlot" style="left:0;transform:rotate(-8deg)"></span><span class="cv sky" style="left:12px;transform:rotate(6deg)"></span></div><div style="flex:1"><div class="t serif">Literary classics</div><div class="m">4 of 9 read</div><div class="bar"><i style="width:44%"></i></div></div></div>
+          <div class="lr" style="--g:#F5BAD5"><div class="fan"><span class="cv butter" style="left:0;transform:rotate(-8deg)"></span><span class="cv rose" style="left:12px;transform:rotate(6deg)"></span></div><div style="flex:1"><div class="t serif">Fun books</div><div class="m">9 of 14 read</div><div class="bar"><i style="width:64%"></i></div></div></div>
+          <div class="lr" style="--g:#F7E594"><div class="fan"><span class="cv sky" style="left:0;transform:rotate(-8deg)"></span><span class="cv merlot" style="left:12px;transform:rotate(6deg)"></span></div><div style="flex:1"><div class="t serif">Book club 2026</div><div class="m">6 of 8 read</div><div class="bar"><i style="width:75%"></i></div></div></div>
+        </div>
+        <div class="btn">+ new list</div>
+      </div></div>
+      <div class="phone-cap">Start page</div>
+    </div>
+    <div>
+      <div class="phone ging sky"><div class="scr">
+        <div class="blk" style="margin-top:10px;flex:1;display:flex;flex-direction:column">
+          <div class="cap">‹ your lists</div>
+          <div class="title serif">literary classics</div>
+          <div class="row" style="font-size:13px;color:#6B625B">4 of 9 read<span class="sp"></span>44%</div>
+          <div class="bar" style="--g:#BAD6FD"><i style="width:44%"></i></div>
+          <div class="tabs"><span class="on">To read · 5</span><span>Read · 4</span></div>
+          <div class="br"><span class="cv rose" style="width:28px;height:40px"></span><div><div class="t serif">Middlemarch</div><div class="a">George Eliot</div><span class="badge">Reading now</span></div></div>
+          <div class="br"><span class="cv sky" style="width:28px;height:40px"></span><div><div class="t serif">Anna Karenina</div><div class="a">Leo Tolstoy</div></div></div>
+          <div class="br"><span class="cv merlot" style="width:28px;height:40px"></span><div><div class="t serif">Jane Eyre</div><div class="a">Charlotte Brontë</div></div></div>
+          <div class="br"><span class="cv butter" style="width:28px;height:40px"></span><div><div class="t serif">The Leopard</div><div class="a">G. T. di Lampedusa</div></div></div>
+          <div class="btn" style="margin-top:auto">+ add a book</div>
+        </div>
+      </div></div>
+      <div class="phone-cap">Inside a list (gingham in the list's colour)</div>
+    </div>
+    <div>
+      <div class="phone yellow"><div class="scr">
+        <div class="cap" style="color:#1C1917">bookmarked · stats 2026</div>
+        <div class="huge serif">31</div>
+        <div class="yl serif">books read this year.</div>
+        <div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:15%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:30%"></i><i style="height:15%"></i><i style="height:45%"></i><i style="height:30%"></i><i class="on" style="height:60%"></i></div>
+        <div class="bm"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+        <div class="rows">
+          <div class="rw"><span class="cap">This month</span><span class="v serif">4 books</span></div>
+          <div class="rw"><span class="cap">Average per book</span><span class="v serif">12 days</span></div>
+        </div>
+      </div></div>
+      <div class="phone-cap">Stats (plain yellow, black text)</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================= A ======================= -->
+<section class="dir A">
+  <div>
+    <div class="dir-label">Direction A · closest to your references</div>
+    <div class="dir-name">Pen Pal</div>
+    <p class="dir-idea">Friendly stationery: cream paper, Merlot ink, dashed borders and a little doodle. Each list is a pastel card with a progress bar, and friends' current books sit in a dashed box at the top.</p>
+    <div class="section-t">Palette</div>
+    <div class="swatches">
+      <div class="sw"><div style="background:#FBF5EA"></div><b>Paper</b><span>#FBF5EA</span></div>
+      <div class="sw"><div style="background:#570301"></div><b>Merlot</b><span>#570301</span></div>
+      <div class="sw"><div style="background:#BAD6FD"></div><b>Cloudy Sky</b><span>#BAD6FD</span></div>
+      <div class="sw"><div style="background:#F5BAD5"></div><b>Rose Mist</b><span>#F5BAD5</span></div>
+      <div class="sw"><div style="background:#F7E594"></div><b>Butter</b><span>#F7E594</span></div>
+    </div>
+    <div class="section-t">Type · Figtree</div>
+    <div class="type-row"><span style="font-weight:900;font-size:30px;letter-spacing:-.03em">Hi, Larissa</span><small>900 · 30</small></div>
+    <div class="type-row"><span style="font-weight:800;font-size:16px">Literary classics</span><small>800 · 15–18</small></div>
+    <div class="type-row"><span style="font-weight:500;font-size:14px">4 of 9 read · George Eliot</span><small>500 · 13</small></div>
+  </div>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="row"><span class="wm">bookmarked</span><span class="sp"></span><span class="av" style="background:var(--rose)">L</span></div>
+        <h2>Hi, Larissa
+          <svg width="26" height="26" viewBox="0 0 26 26" style="vertical-align:-3px"><path d="M13 2c1 6 3 9 11 11-8 1-10 4-11 11-1-7-3-10-11-11 8-2 10-5 11-11z" fill="#F7E594" stroke="#570301" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </h2>
+        <div class="box">
+          <div class="box-t">Friends reading now</div>
+          <div class="fr"><span class="av" style="background:var(--sky)">M</span><div><div class="n">Mia</div><div class="b">Intermezzo</div></div><span class="sp"></span><span class="cv rose" style="width:18px;height:26px"></span></div>
+          <div class="fr"><span class="av" style="background:var(--butter)">J</span><div><div class="n">Jonas</div><div class="b">The Hobbit</div></div><span class="sp"></span><span class="cv sky" style="width:18px;height:26px"></span></div>
+          <div class="fr"><span class="av" style="background:var(--rose)">S</span><div><div class="n">Sara</div><div class="b">Piranesi</div></div><span class="sp"></span><span class="cv merlot" style="width:18px;height:26px"></span></div>
+        </div>
+        <div class="h3">Your lists <span class="pill">+ New</span></div>
+        <div class="lc" style="background:var(--rose)">
+          <div class="fan"><span class="cv merlot" style="left:0;transform:rotate(-8deg)"></span><span class="cv sky" style="left:14px;transform:rotate(6deg)"></span></div>
+          <div style="flex:1"><div class="t">Literary classics</div><div class="m">4 of 9 read</div><div class="bar"><i style="width:44%"></i></div></div>
+        </div>
+        <div class="lc" style="background:var(--sky)">
+          <div class="fan"><span class="cv butter" style="left:0;transform:rotate(-8deg)"></span><span class="cv rose" style="left:14px;transform:rotate(6deg)"></span></div>
+          <div style="flex:1"><div class="t">Fun books</div><div class="m">9 of 14 read</div><div class="bar"><i style="width:64%"></i></div></div>
+        </div>
+        <div class="lc" style="background:var(--butter)">
+          <div class="fan"><span class="cv sky" style="left:0;transform:rotate(-8deg)"></span><span class="cv merlot" style="left:14px;transform:rotate(6deg)"></span></div>
+          <div style="flex:1"><div class="t">Book club 2026</div><div class="m">6 of 8 read</div><div class="bar"><i style="width:75%"></i></div></div>
+        </div>
+      </div></div>
+      <div class="phone-cap">Start page</div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="back">‹ Lists</div>
+        <h2 style="margin-top:12px">Literary classics</h2>
+        <div class="big-p"><span>4 of 9 read</span><span>44%</span></div>
+        <div class="bar lg"><i style="width:44%"></i></div>
+        <div class="tabs"><span class="pill fill">To read · 5</span><span class="pill">Read · 4</span></div>
+        <div class="br"><span class="cv rose" style="width:32px;height:46px"></span><div><div class="t">Middlemarch</div><div class="a">George Eliot</div><span class="badge">Reading now</span></div></div>
+        <div class="br"><span class="cv sky" style="width:32px;height:46px"></span><div><div class="t">Anna Karenina</div><div class="a">Leo Tolstoy</div></div></div>
+        <div class="br"><span class="cv merlot" style="width:32px;height:46px"></span><div><div class="t">Jane Eyre</div><div class="a">Charlotte Brontë</div></div></div>
+        <div class="br"><span class="cv butter" style="width:32px;height:46px"></span><div><div class="t">The Leopard</div><div class="a">G. T. di Lampedusa</div></div></div>
+        <div class="cta">+ Add a book</div>
+      </div></div>
+      <div class="phone-cap">Inside a list</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="dir B">
+  <div>
+    <div class="dir-label">Direction B · soft and chunky</div>
+    <div class="dir-name">Cloud Club</div>
+    <p class="dir-idea">Shapes taken from your colour clouds: every list is a soft blob in its own colour. A big round font and the "4/9" score do the talking, and little striped spines fill up as you read.</p>
+    <div class="section-t">Palette</div>
+    <div class="swatches">
+      <div class="sw"><div style="background:#FFF8EC"></div><b>Milk</b><span>#FFF8EC</span></div>
+      <div class="sw"><div style="background:#570301"></div><b>Merlot</b><span>#570301</span></div>
+      <div class="sw"><div style="background:#BAD6FD"></div><b>Cloudy Sky</b><span>#BAD6FD</span></div>
+      <div class="sw"><div style="background:#F5BAD5"></div><b>Rose Mist</b><span>#F5BAD5</span></div>
+      <div class="sw"><div style="background:#F7E594"></div><b>Butter</b><span>#F7E594</span></div>
+    </div>
+    <div class="section-t">Type · Gabarito</div>
+    <div class="type-row"><span style="font-weight:900;font-size:34px;letter-spacing:-.03em">4<span style="opacity:.6;font-size:18px">/9</span></span><small>900 · 30–38</small></div>
+    <div class="type-row"><span style="font-weight:800;font-size:18px">Fun books</span><small>800 · 15–19</small></div>
+    <div class="type-row"><span style="font-weight:500;font-size:14px">Mia is reading Intermezzo</span><small>500 · 13</small></div>
+  </div>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="lbl">Friends reading now</div>
+        <div class="friends">
+          <div class="fb"><div class="bub" style="background:var(--sky)">M<span class="cv rose"></span></div><div class="n">Mia</div><div class="b">Intermezzo</div></div>
+          <div class="fb"><div class="bub" style="background:var(--butter)">J<span class="cv sky"></span></div><div class="n">Jonas</div><div class="b">The Hobbit</div></div>
+          <div class="fb"><div class="bub" style="background:var(--rose)">S<span class="cv merlot"></span></div><div class="n">Sara</div><div class="b">Piranesi</div></div>
+        </div>
+        <h2>Your lists</h2>
+        <div class="blob" style="background:var(--rose)">
+          <div class="row"><span class="t">Literary classics</span><span class="sp"></span><span class="num">4<small>/9</small></span></div>
+          <div class="spines"><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="blob" style="background:var(--sky);border-radius:48px 34px 52px 40px / 36px 46px 40px 52px">
+          <div class="row"><span class="t">Fun books</span><span class="sp"></span><span class="num">9<small>/14</small></span></div>
+          <div class="spines"><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="blob" style="background:var(--butter)">
+          <div class="row"><span class="t">Book club 2026</span><span class="sp"></span><span class="num">6<small>/8</small></span></div>
+          <div class="spines"><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i class="r"></i><i></i><i></i></div>
+        </div>
+        <div class="fab">+ New list</div>
+      </div></div>
+      <div class="phone-cap">Start page</div>
+    </div>
+    <div>
+      <div class="phone full"><div class="scr">
+        <div class="lbl">‹ Your lists</div>
+        <h2 style="margin-top:14px">Literary classics</h2>
+        <div class="row" style="font-weight:800;font-size:16px">4 of 9 read<span class="sp"></span>
+          <svg width="40" height="18" viewBox="0 0 40 18"><path d="M2 12c5-9 9-9 12 0s7 9 12 0 8-9 12 0" fill="none" stroke="#570301" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <div class="seg"><span class="on">To read · 5</span><span>Read · 4</span></div>
+        <div class="bk"><span class="cv merlot" style="width:30px;height:44px"></span><div><div class="t">Middlemarch</div><div class="a">George Eliot</div></div><span class="now">Reading</span></div>
+        <div class="bk"><span class="cv sky" style="width:30px;height:44px"></span><div><div class="t">Anna Karenina</div><div class="a">Leo Tolstoy</div></div></div>
+        <div class="bk"><span class="cv butter" style="width:30px;height:44px"></span><div><div class="t">Jane Eyre</div><div class="a">Charlotte Brontë</div></div></div>
+        <div class="bk"><span class="cv rose" style="width:30px;height:44px;--b:#FFF8EC"></span><div><div class="t">The Leopard</div><div class="a">G. T. di Lampedusa</div></div></div>
+        <div class="fab">+ Add a book</div>
+      </div></div>
+      <div class="phone-cap">Inside a list (takes the list's colour)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="dir C">
+  <div>
+    <div class="dir-label">Direction C · bolder than safe</div>
+    <div class="dir-name">Late Night Merlot</div>
+    <p class="dir-idea">The whole app is the Merlot post from your reference: deep red with cream type. Every list is a little bookshelf. Books you've read stand as striped pastel spines, and the ones still to read are dashed outlines waiting to be filled.</p>
+    <div class="section-t">Palette</div>
+    <div class="swatches">
+      <div class="sw"><div style="background:#570301"></div><b>Merlot</b><span>#570301</span></div>
+      <div class="sw"><div style="background:#FBF0E4"></div><b>Cream</b><span>#FBF0E4</span></div>
+      <div class="sw"><div style="background:#BAD6FD"></div><b>Cloudy Sky</b><span>#BAD6FD</span></div>
+      <div class="sw"><div style="background:#F5BAD5"></div><b>Rose Mist</b><span>#F5BAD5</span></div>
+      <div class="sw"><div style="background:#F7E594"></div><b>Butter</b><span>#F7E594</span></div>
+    </div>
+    <div class="section-t">Type · Onest</div>
+    <div class="type-row"><span style="font-weight:800;font-size:32px;letter-spacing:-.03em">Your lists</span><small>800 · 34</small></div>
+    <div class="type-row"><span style="font-weight:700;font-size:16px">Book club 2026 <span style="color:#F7E594">6/8</span></span><small>700 · 15</small></div>
+    <div class="type-row"><span style="font-weight:500;font-size:14px">Jonas is reading The Hobbit</span><small>500 · 13</small></div>
+  </div>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="row" style="font-weight:800;font-size:15px">bookmarked<span class="sp"></span><span style="font-weight:600;font-size:13px;opacity:.7">Larissa</span></div>
+        <div class="tick">
+          <div class="tk"><span class="cv"></span><span><b>Mia</b> is reading <b>Intermezzo</b></span></div>
+          <div class="tk"><span class="cv"></span><span><b>Jonas</b> is reading <b>The Hobbit</b></span></div>
+          <div class="tk"><span class="cv"></span><span><b>Sara</b> is reading <b>Piranesi</b></span></div>
+        </div>
+        <h2>Your lists</h2>
+        <div class="lst"><div class="hd">Literary classics <span>4/9</span></div>
+          <div class="shelf"><i class="r" style="--c:var(--rose);height:44px"></i><i class="r" style="--c:var(--sky);height:38px"></i><i class="r" style="--c:var(--butter);height:48px"></i><i class="r" style="--c:var(--rose);height:40px"></i><i class="u" style="height:46px"></i><i class="u" style="height:36px"></i><i class="u" style="height:42px"></i><i class="u" style="height:48px"></i><i class="u" style="height:38px"></i></div></div>
+        <div class="lst"><div class="hd">Fun books <span>9/14</span></div>
+          <div class="shelf"><i class="r" style="--c:var(--sky);height:40px"></i><i class="r" style="--c:var(--butter);height:46px"></i><i class="r" style="--c:var(--rose);height:36px"></i><i class="r" style="--c:var(--sky);height:44px"></i><i class="r" style="--c:var(--butter);height:38px"></i><i class="r" style="--c:var(--rose);height:48px"></i><i class="r" style="--c:var(--sky);height:42px"></i><i class="r" style="--c:var(--butter);height:36px"></i><i class="r" style="--c:var(--rose);height:44px"></i><i class="u" style="height:40px"></i><i class="u" style="height:46px"></i><i class="u" style="height:38px"></i></div></div>
+        <div class="lst"><div class="hd">Book club 2026 <span>6/8</span></div>
+          <div class="shelf"><i class="r" style="--c:var(--butter);height:46px"></i><i class="r" style="--c:var(--rose);height:40px"></i><i class="r" style="--c:var(--sky);height:44px"></i><i class="r" style="--c:var(--butter);height:36px"></i><i class="r" style="--c:var(--rose);height:48px"></i><i class="r" style="--c:var(--sky);height:42px"></i><i class="u" style="height:38px"></i><i class="u" style="height:44px"></i></div></div>
+        <div class="nav"><span>Stats</span><span>Friends</span><span class="add">+ New list</span></div>
+      </div></div>
+      <div class="phone-cap">Start page</div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr">
+        <div style="font-weight:600;font-size:13.5px;opacity:.75">‹ Your lists</div>
+        <h2 style="margin-top:14px">Literary classics</h2>
+        <div style="font-weight:700;font-size:15px;color:var(--butter)">4 of 9 read</div>
+        <div class="tabs2"><span class="on">To read 5</span><span>Read 4</span></div>
+        <div class="g3">
+          <div class="now"><span class="cv rose"></span><div class="t">Middlemarch</div><div class="a">George Eliot</div></div>
+          <div><span class="cv sky"></span><div class="t">Anna Karenina</div><div class="a">Leo Tolstoy</div></div>
+          <div><span class="cv butter" style="--s:var(--butter)"></span><div class="t">Jane Eyre</div><div class="a">C. Brontë</div></div>
+          <div><span class="cv merlot"></span><div class="t">The Leopard</div><div class="a">Lampedusa</div></div>
+          <div><span class="cv rose"></span><div class="t">Mrs Dalloway</div><div class="a">Virginia Woolf</div></div>
+        </div>
+        <div class="nav"><span></span><span></span><span class="add">+ Add a book</span></div>
+      </div></div>
+      <div class="phone-cap">Inside a list</div>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+function scallop(el){
+  const w = el.offsetWidth, h = el.offsetHeight, R = 0.62;
+  const edge = (x1,y1,x2,y2) => { const L = Math.hypot(x2-x1,y2-y1), n = Math.max(3, Math.round(L/48)); let d = "";
+    for (let i=1;i<=n;i++){ const x = x1+(x2-x1)*i/n, y = y1+(y2-y1)*i/n, r = (L/n)*R; d += ` A${r} ${r} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`; } return d; };
+  const d = `M0 0` + edge(0,0,w,0) + edge(w,0,w,h) + edge(w,h,0,h) + edge(0,h,0,0) + "Z";
+  let svg = el.querySelector(":scope > svg.shape");
+  if (!svg) { svg = document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("class","shape"); el.prepend(svg); }
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = `<path d="${d}" fill="#BAD6FD"/>`;
+}
+function drawAll(){ document.querySelectorAll(".Z .wave").forEach(scallop); }
+document.fonts.ready.then(drawAll); window.addEventListener("resize", drawAll); drawAll();
+</script>
+</body>
+</html>

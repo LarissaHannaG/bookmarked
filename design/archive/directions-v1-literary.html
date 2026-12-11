@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bookmarked: three directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #E4DFD4; color: #1A1A17; font-family: Inter, system-ui, sans-serif; padding: 48px 32px 80px; }
+  .page-head { max-width: 1280px; margin: 0 auto 40px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .page-head h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 44px; line-height: 1; }
+  .page-head p { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #6E6A60; }
+  .grid { max-width: 1280px; margin: 0 auto; display: grid; gap: 28px; }
+  .dir { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 900px) { .dir { grid-template-columns: 1fr; } }
+  .dir { background: var(--paper); color: var(--ink); border-radius: 6px; padding: 32px 28px 36px; }
+  .dir-label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .dir-name { font-family: var(--display); font-size: 44px; line-height: 1; margin: 10px 0 10px; font-weight: var(--display-w); }
+  .dir-name em { color: var(--accent); }
+  .dir-idea { font-family: var(--body); font-size: 15px; line-height: 1.45; color: var(--ink); max-width: 38ch; }
+  .section-t { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .sw div { height: 46px; border-radius: var(--swr); border: 1px solid var(--rule); }
+  .sw span { display: block; font-family: var(--mono); font-size: 9.5px; margin-top: 5px; color: var(--muted); line-height: 1.35; }
+  .sw b { display: block; font-family: var(--body); font-weight: 600; font-size: 11px; color: var(--ink); }
+  .type-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; }
+  .type-row small { font-family: var(--mono); font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+  .phones { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .phone { flex: 0 0 auto; width: 300px; height: 620px; background: var(--paper2); border-radius: 34px; border: 1px solid var(--rule); overflow: hidden; position: relative; box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+  .phone-cap { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 8px; text-align: center; }
+  .scr { position: absolute; inset: 0; padding: 46px 22px 22px; display: flex; flex-direction: column; }
+  .cover { flex: 0 0 auto; border-radius: 2px; display: flex; align-items: end; padding: 5px; font-family: var(--display); color: rgba(255,255,255,.92); font-size: 10px; line-height: 1.05; }
+
+  /* ===== A: Evergreen ===== */
+  .A { --paper:#F2EEE5; --paper2:#F2EEE5; --ink:#1A1A17; --muted:#77726A; --rule:#CFC8BA; --accent:#1E5B3F; --accent-ink:#F2EEE5;
+       --display:"Instrument Serif", serif; --display-w:400; --body:Inter, sans-serif; --mono:"JetBrains Mono", monospace; --swr:10px; }
+  .A .lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .A .top { display: flex; justify-content: space-between; }
+  .A h2 { font-family: var(--display); font-weight: 400; font-size: 52px; line-height: .92; letter-spacing: -.01em; margin: 18px 0 8px; }
+  .A h2 em { color: var(--accent); }
+  .A .now { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); margin-top: 12px; }
+  .A .now .t { font-family: var(--body); font-weight: 600; font-size: 15px; }
+  .A .now .a { font-family: var(--body); font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .A .bar { height: 3px; background: var(--rule); margin-top: 8px; border-radius: 2px; } .A .bar i { display:block; height:100%; width:62%; background: var(--accent); border-radius: 2px; }
+  .A .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); font-family: var(--body); font-weight: 600; font-size: 15px; }
+  .A .row span { font-family: var(--mono); font-weight: 400; font-size: 10.5px; letter-spacing: .1em; color: var(--muted); }
+  .A .btn { margin-top: auto; background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: 16px 18px; font-family: var(--display); font-size: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .A .btn i { font-style: italic; }
+  .A .plus { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-ink); color: var(--accent); display: grid; place-items: center; font-family: var(--body); font-size: 20px; font-style: normal; }
+  .A .rate { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--rule); font-family: var(--body); font-weight: 600; font-size: 15px; }
+  .A .rate .dot { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--ink); display: grid; place-items: center; font-family: var(--mono); font-size: 10px; font-weight: 500; flex: 0 0 auto; }
+  .A .rate.on .dot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .A .rate.on { color: var(--accent); }
+  .A .days { display: flex; justify-content: space-between; margin: 12px 0 6px; }
+  .A .days span { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font-family: var(--mono); font-size: 9.5px; }
+  .A .days span.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  /* ===== B: Oxblood Review ===== */
+  .B { --paper:#F5EFE3; --paper2:#F5EFE3; --ink:#211A17; --muted:#7D7268; --rule:#D6CCBC; --accent:#7A1F1F; --accent-ink:#F5EFE3;
+       --display:"Fraunces", serif; --display-w:300; --body:"IBM Plex Sans", sans-serif; --mono:"IBM Plex Mono", monospace; --swr:0; }
+  .B .dir-name { font-variation-settings: "opsz" 144; }
+  .B .mast { text-align: center; border-bottom: 3px double var(--ink); padding-bottom: 8px; }
+  .B .mast .name { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 600; font-size: 30px; letter-spacing: -.02em; line-height: 1; }
+  .B .mast .name em { font-weight: 300; color: var(--accent); }
+  .B .issue { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--ink); }
+  .B .kick { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-top: 18px; }
+  .B h2 { font-family: var(--display); font-variation-settings: "opsz" 144; font-weight: 300; font-size: 34px; line-height: 1.02; letter-spacing: -.02em; margin: 6px 0 14px; }
+  .B h2 em { color: var(--accent); font-weight: 400; }
+  .B .chart { display: flex; align-items: end; gap: 6px; height: 64px; border-bottom: 1px solid var(--ink); padding-bottom: 0; }
+  .B .chart i { flex: 1; background: var(--ink); }
+  .B .chart i.on { background: var(--accent); }
+  .B .months { display: flex; gap: 6px; font-family: var(--mono); font-size: 8.5px; color: var(--muted); margin-top: 4px; }
+  .B .months span { flex: 1; text-align: center; }
+  .B .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 18px; border-top: 1px solid var(--ink); }
+  .B .cols > div { padding: 10px 10px 10px 0; }
+  .B .cols > div + div { border-left: 1px solid var(--rule); padding-left: 12px; }
+  .B .num { font-family: var(--display); font-variation-settings: "opsz" 144; font-size: 44px; font-weight: 300; line-height: 1; }
+  .B .num em { font-size: 18px; color: var(--muted); }
+  .B .cap { font-family: var(--body); font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+  .B .tabs { margin-top: auto; display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--ink); }
+  .B .tabs span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; text-align: center; padding: 11px 0; }
+  .B .tabs span + span { border-left: 1px solid var(--ink); }
+  .B .tabs span.on { background: var(--ink); color: var(--paper); }
+  .B .opt { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .B .opt .n { font-family: var(--display); font-style: italic; font-size: 22px; color: var(--muted); }
+  .B .opt .w { font-family: var(--display); font-variation-settings: "opsz" 72; font-size: 19px; font-weight: 400; }
+  .B .opt.on .n, .B .opt.on .w { color: var(--accent); }
+  .B .opt.on .w { font-style: italic; }
+  .B .opt.on { border-bottom: 2px solid var(--accent); }
+  .B .cta { margin-top: auto; background: var(--accent); color: var(--accent-ink); text-align: center; padding: 15px; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+
+  /* ===== C: Cover Story ===== */
+  .C { --paper:#EFE9DC; --paper2:#EFE9DC; --ink:#141412; --muted:#77705F; --rule:#CEC5B1; --accent:#0F4A36; --accent-ink:#EFE9DC;
+       --display:"Bodoni Moda", serif; --display-w:500; --body:"DM Sans", sans-serif; --mono:"Space Mono", monospace; --swr:999px; }
+  .C .dir-name { font-style: italic; }
+  .C .lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .C .big { font-family: var(--display); font-variation-settings: "opsz" 96; font-weight: 500; font-size: 128px; line-height: .8; letter-spacing: -.04em; margin: 14px 0 0 -4px; }
+  .C .big-cap { font-family: var(--display); font-style: italic; font-size: 26px; line-height: 1.05; margin-top: 10px; }
+  .C .big-cap em { color: var(--accent); }
+  .C .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .C .pill { font-family: var(--body); font-weight: 500; font-size: 12.5px; border: 1px solid var(--ink); border-radius: 999px; padding: 7px 12px; }
+  .C .pill.on { background: var(--ink); color: var(--paper); }
+  .C .shelf { display: flex; gap: 8px; margin-top: 16px; }
+  .C .shelf-t { font-family: var(--body); font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .C .nav { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--ink); padding-top: 12px; }
+  .C .nav span { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: .08em; }
+  .C .nav .add { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 10px 16px; font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  .C .full { background: var(--accent); color: var(--accent-ink); }
+  .C .full .lbl { color: color-mix(in srgb, var(--accent-ink) 65%, transparent); }
+  .C .full h2 { font-family: var(--display); font-weight: 500; font-size: 46px; line-height: .95; letter-spacing: -.02em; margin-top: 18px; }
+  .C .full h2 em { font-weight: 400; }
+  .C .full .by { font-family: var(--body); font-size: 13px; opacity: .75; margin-top: 8px; }
+  .C .stars { margin-top: 26px; display: flex; flex-direction: column; gap: 7px; }
+  .C .stars span { border: 1px solid color-mix(in srgb, var(--accent-ink) 50%, transparent); border-radius: 999px; padding: 10px 16px; font-family: var(--body); font-size: 14px; font-weight: 500; display: flex; justify-content: space-between; }
+  .C .stars span b { font-family: var(--mono); font-weight: 400; font-size: 10px; opacity: .7; }
+  .C .stars span.on { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); }
+  .C .full .foot { margin-top: auto; font-family: var(--display); font-style: italic; font-size: 20px; }
+
+  .C .now-h { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 26px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+  .C .nr { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 14px 0 12px; border-bottom: 1px solid var(--rule); }
+  .C .nr .t { font-family: var(--display); font-variation-settings: "opsz" 96; font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -.02em; }
+  .C .nr .a { font-family: var(--body); font-size: 13px; color: var(--muted); margin-top: 5px; }
+  .C .nr .d { font-family: var(--mono); font-size: 10px; text-transform: uppercase; white-space: nowrap; }
+  .C .sub-h { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 24px; }
+  .C .bars { display: flex; align-items: end; gap: 5px; height: 70px; margin-top: 10px; border-bottom: 1px solid var(--ink); }
+  .C .bars i { flex: 1; background: var(--ink); border-radius: 2px 2px 0 0; }
+  .C .bars i.on { background: var(--accent); }
+  .C .bm { display: flex; gap: 5px; font-family: var(--mono); font-size: 8.5px; color: var(--muted); margin-top: 4px; }
+  .C .bm span { flex: 1; text-align: center; }
+  .C .two { display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; border-top: 1px solid var(--ink); }
+  .C .two > div { padding-top: 10px; }
+  .C .two > div + div { border-left: 1px solid var(--rule); padding-left: 12px; }
+  .C .mid { font-family: var(--display); font-variation-settings: "opsz" 96; font-weight: 500; font-size: 40px; line-height: 1; letter-spacing: -.03em; }
+  .C .mid-c { font-family: var(--body); font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+
+  .C .phone.red { --paper2:#7A1F1F; --ink:#F5EFE3; --muted:rgba(245,239,227,.62); --rule:rgba(245,239,227,.28); --accent:#F5EFE3; --accent-ink:#7A1F1F; color: var(--ink); border-color: #7A1F1F; }
+  .C .phone.red .bars i { background: rgba(245,239,227,.45); }
+  .C .phone.red .bars i.on { background: #F5EFE3; }
+  .C .phone.red .pill.on, .C .phone.red .add { background: #F5EFE3; color: #7A1F1F; }
+
+  .C .band-t { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 44px; line-height: .95; letter-spacing: -.02em; margin-top: 22px; color: var(--accent); padding-bottom: 20px; border-bottom: 1px solid var(--ink); }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>bookmarked: three directions</h1>
+  <p>Week 04 · cream, black, one accent · pick one or mix</p>
+</header>
+
+<div class="grid">
+
+<!-- ================= C × B ================= -->
+<section class="dir C" style="--paper:#F5EFE3;--paper2:#EADFCB;--ink:#211A17;--muted:#75695C;--rule:#D2C3A8;--accent:#7A1F1F;--accent-ink:#F5EFE3;outline:2px solid #7A1F1F;outline-offset:6px"><div>
+  <div class="dir-label">New · C layout × B colours</div>
+  <div class="dir-name">Cover Story, <span style="color:#7A1F1F">Oxblood</span></div>
+  <p class="dir-idea">Magazine-cover type: big Bodoni titles carry each screen, and the stats page gets one giant number. Finishing a book takes over the whole screen in oxblood, like a cover being printed. Warm paper cream, with oxblood for the big page titles.</p>
+
+  <div class="section-t">Palette</div>
+  <div class="swatches">
+    <div class="sw"><div style="background:#EADFCB"></div><b>Paper</b><span>#EADFCB</span></div>
+    <div class="sw"><div style="background:#211A17"></div><b>Ink</b><span>#211A17</span></div>
+    <div class="sw"><div style="background:#75695C"></div><b>Muted</b><span>#75695C</span></div>
+    <div class="sw"><div style="background:#D2C3A8"></div><b>Rule</b><span>#D2C3A8</span></div>
+    <div class="sw"><div style="background:#7A1F1F"></div><b>Oxblood</b><span>#7A1F1F</span></div>
+  </div>
+
+  <div class="section-t">Type</div>
+  <div class="type-row"><span style="font-family:'Bodoni Moda';font-variation-settings:'opsz' 96;font-weight:500;font-size:48px;line-height:.9;letter-spacing:-.03em">31</span><small>Bodoni Moda 46–128</small></div>
+  <div class="type-row"><span style="font-family:'DM Sans';font-weight:500;font-size:15px">Literary classics</span><small>DM Sans 500/600</small></div>
+  <div class="type-row"><span style="font-family:'Space Mono';font-size:10.5px;letter-spacing:.08em">FRIENDS · 4</span><small>Space Mono 10</small></div>
+
+  </div>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="band">
+          <div style="display:flex;justify-content:space-between"><span class="lbl">Bookmarked</span><span class="lbl">Larissa</span></div>
+          <div class="band-t">Now reading</div>
+        </div>
+        <div style="height:14px"></div>
+        <div class="nr"><div><div class="t">Middlemarch</div><div class="a">George Eliot</div></div><span class="d">Day 18</span></div>
+        <div class="nr"><div><div class="t">Piranesi</div><div class="a">Susanna Clarke</div></div><span class="d">Day 4</span></div>
+        <div class="sub-h">Shelves &amp; lists</div>
+        <div class="pills"><span class="pill">Want · 12</span><span class="pill">Read · 31</span><span class="pill">Classics · 9</span><span class="pill">Fun books · 14</span></div>
+        <div class="nav"><span>Stats</span><span>Friends</span><span class="add">+ Add book</span></div>
+      </div></div>
+      <div class="phone-cap">Home</div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="band">
+          <div style="display:flex;justify-content:space-between"><span class="lbl">Stats · 2026</span><span class="lbl">Larissa</span></div>
+          <div class="big">31</div>
+          <div class="big-cap">books read this year, <em>one every 12 days.</em></div>
+        </div>
+        <div class="sub-h">Per month</div>
+        <div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:15%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:30%"></i><i style="height:15%"></i><i style="height:45%"></i><i style="height:30%"></i><i class="on" style="height:60%"></i></div>
+        <div class="bm"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+        <div class="two">
+          <div><div class="mid">4</div><div class="mid-c">read in December</div></div>
+          <div><div class="mid">12<span style="font-size:16px;font-style:italic"> days</span></div><div class="mid-c">average per book</div></div>
+        </div>
+        <div class="nav"><span>Home</span><span>Friends</span><span class="add">+ Add book</span></div>
+      </div></div>
+      <div class="phone-cap">Stats (own page)</div>
+    </div>
+    <div>
+      <div class="phone full"><div class="scr">
+        <div style="display:flex;justify-content:space-between"><span class="lbl">Finished · 7 Dec</span><span class="lbl">18 days</span></div>
+        <h2><em>Middle-<br>march</em></h2>
+        <div class="by">George Eliot · your 32nd this year</div>
+        <div class="stars">
+          <span>Didn't finish it in spirit <b>1</b></span>
+          <span>Had its moments <b>2</b></span>
+          <span>Solid read <b>3</b></span>
+          <span class="on">Couldn't put it down <b>4</b></span>
+          <span>Read it again tomorrow <b>5</b></span>
+        </div>
+        <div class="foot">Tap to put it on the shelf.</div>
+      </div></div>
+      <div class="phone-cap">The finishing moment</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= A ================= -->
+<section class="dir A"><div>
+  <div class="dir-label">Direction A · closest to your reference</div>
+  <div class="dir-name">Ever<em>green</em></div>
+  <p class="dir-idea">A quiet weekly-ritual card: a tall condensed serif with one italic word in bottle green, thin rules between rows, and small spaced-out mono labels.</p>
+
+  <div class="section-t">Palette</div>
+  <div class="swatches">
+    <div class="sw"><div style="background:#F2EEE5"></div><b>Paper</b><span>#F2EEE5</span></div>
+    <div class="sw"><div style="background:#1A1A17"></div><b>Ink</b><span>#1A1A17</span></div>
+    <div class="sw"><div style="background:#77726A"></div><b>Muted</b><span>#77726A</span></div>
+    <div class="sw"><div style="background:#CFC8BA"></div><b>Rule</b><span>#CFC8BA</span></div>
+    <div class="sw"><div style="background:#1E5B3F"></div><b>Bottle green</b><span>#1E5B3F</span></div>
+  </div>
+
+  <div class="section-t">Type</div>
+  <div class="type-row"><span style="font-family:'Instrument Serif';font-size:40px;line-height:1">Middlemarch <em style="color:#1E5B3F">read</em></span><small>Instrument Serif 52</small></div>
+  <div class="type-row"><span style="font-family:Inter;font-weight:600;font-size:16px">Currently reading</span><small>Inter 600 / 400</small></div>
+  <div class="type-row"><span style="font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em">WANT TO READ · 12</span><small>JetBrains Mono 11</small></div>
+
+  </div>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="top"><span class="lbl">Bookmarked</span><span class="lbl">Larissa</span></div>
+        <h2>Now <em>reading</em></h2>
+        <span class="lbl">Week 49 · 2 books open</span>
+        <div class="now">
+          <div class="cover" style="width:44px;height:64px;background:#5C5A52">Middle-<br>march</div>
+          <div style="flex:1"><div class="t">Middlemarch</div><div class="a">George Eliot · day 18</div><div class="bar"><i></i></div></div>
+        </div>
+        <div class="row" style="margin-top:14px">Want to read <span>12</span></div>
+        <div class="row">Read <span>31</span></div>
+        <div class="row">Literary classics <span>9</span></div>
+        <div class="row">Fun books <span>14</span></div>
+        <div class="btn"><span>Add a <i>book</i></span><span class="plus">+</span></div>
+      </div></div>
+      <div class="phone-cap">Home</div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="top"><span class="lbl">Finished</span><span class="lbl">7 Dec</span></div>
+        <h2>You <em>finished</em> it.</h2>
+        <span class="lbl">Middlemarch · 18 days</span>
+        <div style="height:14px;border-bottom:1px solid var(--ink)"></div>
+        <div class="rate"><span class="dot">1</span>Didn't finish it in spirit</div>
+        <div class="rate"><span class="dot">2</span>Had its moments</div>
+        <div class="rate"><span class="dot">3</span>Solid read</div>
+        <div class="rate on"><span class="dot">4</span>Couldn't put it down</div>
+        <div class="rate"><span class="dot">5</span>Read it again tomorrow</div>
+        <div class="btn"><span>Put it on the <i>shelf</i></span><span class="plus">✓</span></div>
+      </div></div>
+      <div class="phone-cap">The finishing moment</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="dir B"><div>
+  <div class="dir-label">Direction B · the literary supplement</div>
+  <div class="dir-name">Oxblood <em>Review</em></div>
+  <p class="dir-idea">Your reading as a Sunday newspaper supplement: a double-ruled masthead, light high-contrast serif, columns and stats written as headlines. Everything is square, and oxblood marks the news.</p>
+
+  <div class="section-t">Palette</div>
+  <div class="swatches">
+    <div class="sw"><div style="background:#F5EFE3"></div><b>Newsprint</b><span>#F5EFE3</span></div>
+    <div class="sw"><div style="background:#211A17"></div><b>Ink</b><span>#211A17</span></div>
+    <div class="sw"><div style="background:#7D7268"></div><b>Muted</b><span>#7D7268</span></div>
+    <div class="sw"><div style="background:#D6CCBC"></div><b>Rule</b><span>#D6CCBC</span></div>
+    <div class="sw"><div style="background:#7A1F1F"></div><b>Oxblood</b><span>#7A1F1F</span></div>
+  </div>
+
+  <div class="section-t">Type</div>
+  <div class="type-row"><span style="font-family:Fraunces;font-variation-settings:'opsz' 144;font-weight:300;font-size:38px;line-height:1;letter-spacing:-.02em">14 <em style="color:#7A1F1F;font-weight:400">books</em></span><small>Fraunces Light 34–44</small></div>
+  <div class="type-row"><span style="font-family:'IBM Plex Sans';font-size:15px">About one every 26 days</span><small>IBM Plex Sans 400/600</small></div>
+  <div class="type-row"><span style="font-family:'IBM Plex Mono';font-size:10.5px;letter-spacing:.14em;color:#7A1F1F">THE YEAR IN READING</span><small>IBM Plex Mono 10</small></div>
+
+  </div>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="mast"><div class="name">Book<em>marked</em></div></div>
+        <div class="issue"><span>The December issue</span><span>No. 49</span></div>
+        <div class="kick">The year in reading</div>
+        <h2>You've read <em>14 books</em> this year, about one every <em>26 days</em>.</h2>
+        <div class="chart">
+          <i style="height:30%"></i><i style="height:45%"></i><i style="height:15%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:30%"></i><i style="height:15%"></i><i style="height:45%"></i><i style="height:30%"></i><i class="on" style="height:60%"></i>
+        </div>
+        <div class="months"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+        <div class="cols">
+          <div><div class="num">2<em> now</em></div><div class="cap">Middlemarch, Piranesi</div></div>
+          <div><div class="num">12<em> next</em></div><div class="cap">on Want to read</div></div>
+        </div>
+        <div class="tabs"><span class="on">Issue</span><span>Shelves</span><span>Friends</span></div>
+      </div></div>
+      <div class="phone-cap">Home / stats</div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr">
+        <div class="issue" style="border-top:1px solid var(--ink)"><span>Finished · 7 Dec</span><span>18 days</span></div>
+        <div class="kick">Review</div>
+        <h2><em>Middlemarch</em>, George Eliot. The verdict:</h2>
+        <div style="border-top:1px solid var(--ink)"></div>
+        <div class="opt"><span class="n">i</span><span class="w">Didn't finish it in spirit</span></div>
+        <div class="opt"><span class="n">ii</span><span class="w">Had its moments</span></div>
+        <div class="opt"><span class="n">iii</span><span class="w">Solid read</span></div>
+        <div class="opt on"><span class="n">iv</span><span class="w">Couldn't put it down</span></div>
+        <div class="opt"><span class="n">v</span><span class="w">Read it again tomorrow</span></div>
+        <div class="cta">File under read</div>
+      </div></div>
+      <div class="phone-cap">The finishing moment</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="dir C"><div>
+  <div class="dir-label">Direction C · bolder than safe</div>
+  <div class="dir-name">Cover Story</div>
+  <p class="dir-idea">Every screen is a magazine cover: one giant Bodoni number or title carries it. Finishing a book takes over the whole screen in deep green, like a cover being printed.</p>
+
+  <div class="section-t">Palette</div>
+  <div class="swatches">
+    <div class="sw"><div style="background:#EFE9DC"></div><b>Cream</b><span>#EFE9DC</span></div>
+    <div class="sw"><div style="background:#141412"></div><b>Ink</b><span>#141412</span></div>
+    <div class="sw"><div style="background:#77705F"></div><b>Muted</b><span>#77705F</span></div>
+    <div class="sw"><div style="background:#CEC5B1"></div><b>Rule</b><span>#CEC5B1</span></div>
+    <div class="sw"><div style="background:#0F4A36"></div><b>Racing green</b><span>#0F4A36</span></div>
+  </div>
+
+  <div class="section-t">Type</div>
+  <div class="type-row"><span style="font-family:'Bodoni Moda';font-variation-settings:'opsz' 96;font-weight:500;font-size:48px;line-height:.9;letter-spacing:-.03em">31</span><small>Bodoni Moda 46–128</small></div>
+  <div class="type-row"><span style="font-family:'DM Sans';font-weight:500;font-size:15px">Literary classics</span><small>DM Sans 500/600</small></div>
+  <div class="type-row"><span style="font-family:'Space Mono';font-size:10.5px;letter-spacing:.08em">FRIENDS · 4</span><small>Space Mono 10</small></div>
+
+  </div>
+  <div class="phones">
+    <div>
+      <div class="phone"><div class="scr">
+        <div style="display:flex;justify-content:space-between"><span class="lbl">Bookmarked · 2026</span><span class="lbl">Larissa</span></div>
+        <div class="big">31</div>
+        <div class="big-cap">books read this year, <em>one every 12 days.</em></div>
+        <div class="pills"><span class="pill on">Reading · 2</span><span class="pill">Want · 12</span><span class="pill">Read · 31</span><span class="pill">Classics</span><span class="pill">Fun books</span></div>
+        <div class="shelf">
+          <div class="cover" style="width:72px;height:104px;background:#3E4A44">Middle-<br>march</div>
+          <div class="cover" style="width:72px;height:104px;background:#6B5E4E">Piranesi</div>
+        </div>
+        <div class="shelf-t">Middlemarch, day 18 · Piranesi, day 4</div>
+        <div class="nav"><span>Shelves</span><span>Friends</span><span class="add">+ Add book</span></div>
+      </div></div>
+      <div class="phone-cap">Home</div>
+    </div>
+    <div>
+      <div class="phone full"><div class="scr">
+        <div style="display:flex;justify-content:space-between"><span class="lbl">Finished · 7 Dec</span><span class="lbl">18 days</span></div>
+        <h2><em>Middle-<br>march</em></h2>
+        <div class="by">George Eliot · your 32nd this year</div>
+        <div class="stars">
+          <span>Didn't finish it in spirit <b>1</b></span>
+          <span>Had its moments <b>2</b></span>
+          <span>Solid read <b>3</b></span>
+          <span class="on">Couldn't put it down <b>4</b></span>
+          <span>Read it again tomorrow <b>5</b></span>
+        </div>
+        <div class="foot">Tap to put it on the shelf.</div>
+      </div></div>
+      <div class="phone-cap">The finishing moment</div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

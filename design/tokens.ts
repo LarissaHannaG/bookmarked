@@ -1,53 +1,64 @@
 /**
  * Design tokens: the ONLY place this build's look is defined.
- *
- * The slots stay the same every week; the values change completely.
- * Everything below is a deliberately plain grey placeholder: if the app
- * looks like this, the design step hasn't happened yet.
- *
- * Fill it from the chosen direction in design/DIRECTION.md.
- * Components read from here (web: via CSS variables, iPhone: via `theme`).
+ * Direction: Butter (see design/DIRECTION.md).
+ * Components read from here (web: via CSS variables from src/theme.ts).
  * Never hardcode colours, sizes, radii or fonts anywhere else.
  */
 export const tokens = {
   color: {
-    bg: "#f2f2f2",        // page / screen background
-    surface: "#ffffff",   // cards, sheets, inputs
-    ink: "#1a1a1a",       // main text
-    muted: "#6b6b6b",     // secondary text, captions
-    line: "#d9d9d9",      // borders, dividers
-    accent: "#1a1a1a",    // primary actions, highlights
-    accentInk: "#ffffff", // text/icons on accent
-    danger: "#b3261e",
+    bg: "#F7E594",          // butter: every screen
+    surface: "#F7E594",     // no cards: inputs and sheets sit on the same yellow
+    ink: "#1C1917",         // all text
+    muted: "#1C1917BF",     // ink at 75%: authors, counts, captions
+    line: "#1C19174D",      // ink at 30%: dividers between rows
+    lineStrong: "#1C1917",  // under section labels, outlines, tabs
+    accent: "#1C1917",      // progress fill, button outline (no colour accent)
+    accentInk: "#F7E594",   // text on a filled ink element
+    danger: "#B3261E",
   },
 
+  /** Book "covers": tonal stripes, [stripe, light stripe]. Picked once per book, then fixed. */
+  books: [
+    { name: "tomato", stripe: "#E2553A", light: "#EFA293" },
+    { name: "sage", stripe: "#8FB996", light: "#C1D8C5" },
+    { name: "merlot", stripe: "#570301", light: "#A37473" },
+    { name: "sky", stripe: "#BAD6FD", light: "#D9E8FE" },
+    { name: "rose", stripe: "#F5BAD5", light: "#FAD9E8" },
+    { name: "lilac", stripe: "#B9A4E0", light: "#D8CDEE" },
+  ],
+  bookStripe: 5, // px width of each stripe
+
   font: {
-    // Web: families from Google Fonts (see googleFontsUrl).
-    // iPhone: load with @expo-google-fonts/* and use the loaded family names.
-    display: { family: "system-ui", weight: "700" },
-    body: { family: "system-ui", weight: "400" },
-    bodyStrong: { family: "system-ui", weight: "600" },
-    googleFontsUrl: "", // e.g. "https://fonts.googleapis.com/css2?family=...&display=swap"
+    display: { family: "Fraunces", weight: "380", variation: '"SOFT" 100, "opsz" 48' },
+    body: { family: "Figtree", weight: "400", variation: "normal" },
+    bodyStrong: { family: "Figtree", weight: "600", variation: "normal" },
+    googleFontsUrl:
+      "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..500,100&family=Figtree:wght@400;500;600&display=swap",
   },
 
   // size / lineHeight in px
   type: {
-    caption: { size: 13, lineHeight: 18 },
-    body: { size: 16, lineHeight: 24 },
-    lead: { size: 19, lineHeight: 28 },
-    title: { size: 28, lineHeight: 32 },
-    display: { size: 44, lineHeight: 46 },
+    label: { size: 10, lineHeight: 14 },     // Figtree 600, uppercase, tracking.caps
+    caption: { size: 12.5, lineHeight: 16 }, // authors, "4 of 9"
+    body: { size: 15, lineHeight: 21 },
+    lead: { size: 19, lineHeight: 23 },      // list names, book titles (serif)
+    title: { size: 36, lineHeight: 36 },     // "hi larissa,", list page title (serif)
+    display: { size: 112, lineHeight: 96 },  // the big stat number (serif)
   },
+
+  tracking: { caps: "0.16em", display: "-0.015em", huge: "-0.04em" },
+
+  stroke: { hairline: 1, progress: 8 }, // px: line width, progress bar height
 
   space: { xs: 4, sm: 8, md: 16, lg: 24, xl: 40, xxl: 64 },
 
-  radius: { sm: 6, md: 12, lg: 20, pill: 999 },
+  radius: { sm: 3, md: 3, lg: 3, pill: 999 }, // 3 = book covers; everything round is a pill
 
-  // y offset, blur radius, opacity of black
+  // No shadows in this direction.
   shadow: {
     none: { y: 0, blur: 0, opacity: 0 },
-    soft: { y: 4, blur: 16, opacity: 0.08 },
-    lifted: { y: 10, blur: 30, opacity: 0.14 },
+    soft: { y: 0, blur: 0, opacity: 0 },
+    lifted: { y: 0, blur: 0, opacity: 0 },
   },
 
   motion: {

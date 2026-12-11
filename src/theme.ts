@@ -18,7 +18,16 @@ export function applyTheme() {
   for (const k of ["display", "body", "bodyStrong"] as const) {
     vars[`--font-${kebab(k)}`] = `${quote(t.font[k].family)}, system-ui, sans-serif`;
     vars[`--font-${kebab(k)}-weight`] = t.font[k].weight;
+    vars[`--font-${kebab(k)}-variation`] = t.font[k].variation;
   }
+  vars["--font-display"] = `${quote(t.font.display.family)}, Georgia, serif`;
+  for (const [k, v] of Object.entries(t.tracking)) vars[`--tracking-${k}`] = v;
+  for (const [k, v] of Object.entries(t.stroke)) vars[`--stroke-${k}`] = `${v}px`;
+  t.books.forEach((b, i) => {
+    vars[`--book-${i}-stripe`] = b.stripe;
+    vars[`--book-${i}-light`] = b.light;
+  });
+  vars["--book-stripe"] = `${t.bookStripe}px`;
   vars["--motion-fast"] = `${t.motion.fast}ms`;
   vars["--motion-base"] = `${t.motion.base}ms`;
   vars["--motion-slow"] = `${t.motion.slow}ms`;

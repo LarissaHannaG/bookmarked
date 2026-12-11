@@ -45,7 +45,7 @@ export function Finish({ id }: { id: string }) {
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       <div className="bottom">
-        <button className="btn" disabled={!rating || busy} onClick={save}>{busy ? "saving…" : "put it on the read side"}</button>
+        <button className="btn" disabled={!rating || busy} onClick={save}>{busy ? "saving…" : "mark as read"}</button>
       </div>
     </main>
   );

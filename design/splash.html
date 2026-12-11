@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Source for the iPhone splash images in public/splash/ (option I). Regenerate with: python3 design/make-splash.py -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..500,100&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #F7E594; overflow: hidden; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .shelf { display: flex; gap: 6px; align-items: flex-end; }
+  .b { border-radius: 6px; }
+  .word { margin-top: 32px; font-family: Fraunces, Georgia, serif; font-variation-settings: "SOFT" 100, "opsz" 48; font-weight: 380;
+          font-size: 42px; letter-spacing: -.015em; line-height: 1; color: #1C1917; }
+</style></head>
+<body>
+<div class="shelf" id="shelf"></div>
+<div class="word">bookmarked</div>
+<script>
+  // Rendered at full pixel size and scaled with zoom (headless Chrome lays out small windows wrongly).
+  const r = Number(new URLSearchParams(location.search).get("r") || 1);
+  document.documentElement.style.zoom = r;
+  const books = [["#E2553A","#EFA293",32,120],["#B9A4E0","#D8CDEE",40,140],["#8FB996","#C1D8C5",30,105],
+                 ["#570301","#A37473",37,130],["#BAD6FD","#D9E8FE",32,115],["#F5BAD5","#FAD9E8",35,125]];
+  for (const [a, b, w, h] of books) {
+    const d = document.createElement("div");
+    d.className = "b";
+    d.style.cssText = `width:${w}px;height:${h}px;background:repeating-linear-gradient(90deg,${a} 0 6px,${b} 6px 12px)`;
+    document.getElementById("shelf").appendChild(d);
+  }
+</script>
+</body></html>

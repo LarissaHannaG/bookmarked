@@ -24,10 +24,7 @@
   .main { flex: 1; min-width: 0; } .main > .cap { display: block; } .day { flex: none; white-space: nowrap; }
   .cover { flex: none; width: var(--w, 26px); height: var(--h, 38px); border-radius: 3px; background: repeating-linear-gradient(90deg, var(--a) 0 5px, var(--b) 5px 10px); }
   .avatar { width: 28px; height: 28px; border: 1px solid; border-radius: 99px; display: grid; place-items: center; flex: none; font-weight: 600; font-size: 10px; }
-  .friend { align-items: flex-start; } .friend b { font-weight: 600; line-height: 28px; display: block; }
-  .fb { display: flex; align-items: center; gap: 10px; min-height: 28px; } .fb .serif { flex: 1; min-width: 0; }
-  .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .shelf .cover { display: block; margin-bottom: 8px; } .shelf .serif { font-size: 15px; line-height: 18px; display: block; margin-bottom: 2px; }
+  .main b { font-weight: 600; }
   .list { padding: 12px 0 13px; border-bottom: 1px solid var(--line); } .between { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
   .bar { height: 8px; border: 1px solid; border-radius: 99px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--ink); }
   .tabs { display: flex; gap: 24px; margin-top: 24px; border-bottom: 1px solid; } .tabs span { line-height: 40px; opacity: .5; } .tabs .on { opacity: 1; box-shadow: inset 0 -2px 0 var(--ink); }
@@ -43,19 +40,17 @@
   const cover = (c, w = 26, h = 38) => `<span class="cover" style="--a:${C[c][0]};--b:${C[c][1]};--w:${w}px;--h:${h}px"></span>`;
   const mine = [["Middlemarch", "George Eliot", 0, 23], ["The Secret History", "Donna Tartt", 3, 6], ["Emma", "Jane Austen", 5, 1]];
   const friends = [["Milo", [["Dracula", 2, 12], ["Little Women", 4, 3]]], ["Tess", [["Moby-Dick", 1, 41]]]];
-  const row = ([t, a, c, d], tag) => `<div class="row">${cover(c)}<div class="main"><span class="serif lead">${t}</span><span class="cap">${a}</span>${tag && d ? `<span class="tag label">Reading now · day ${d}</span>` : ""}</div>${!tag && d ? `<span class="cap day">day ${d}</span>` : ""}</div>`;
+  const row = ([t, a, c, d], tag) => `<div class="row">${cover(c)}<div class="main"><span class="serif lead">${t}</span><span class="cap">${a}</span>${tag && d ? `<span class="tag label">Reading now</span>` : ""}</div>${d ? `<span class="cap day">day ${d}</span>` : ""}</div>`;
   const sec = (l) => `<span class="label sec">${l}</span>`;
   const list = (n, r, t) => `<div class="list"><div class="between"><span class="serif lead">${n}</span><span class="cap">${r} of ${t}</span></div><div class="bar"><i style="width:${r / t * 100}%"></i></div></div>`;
-  const friendRows = friends.map(([n, bs]) => `<div class="row friend"><span class="avatar">${n[0]}</span><div class="main"><b>${n}</b>${bs.map(([t, c, d]) => `<div class="fb"><span class="serif">${t}</span><span class="cap day">day ${d}</span>${cover(c, 14, 20)}</div>`).join("")}</div></div>`).join("");
-  const shelf = `<div class="shelf">${mine.map(([t, , c, d]) => `<div>${cover(c, 64, 94)}<span class="serif">${t}</span><span class="cap">day ${d}</span></div>`).join("")}</div>`;
-  const home = (own) => `<div class="top"><span class="label">bookmarked</span><span class="label">stats</span><span class="label">friends</span></div><h1>hi larissa,</h1>${sec("You're reading now")}${own}${sec("Friends reading now")}${friendRows}${sec("Your lists")}${list("Literary classics", 5, 9)}${list("Fun books", 2, 6)}`;
+  const friendRows = friends.flatMap(([n, bs]) => bs.map(([t, , d]) => `<div class="row"><span class="avatar">${n[0]}</span><div class="main"><b>${n}</b> · <span class="serif">${t}</span></div><span class="cap day">day ${d}</span></div>`)).join("");
+  const home = `<div class="top"><span class="label">bookmarked</span><span class="label">stats</span><span class="label">friends</span></div><h1>hi larissa,</h1>${sec("Friends reading now")}${friendRows}${sec("You're reading now")}${mine.map((b) => row(b)).join("")}${sec("Your lists")}${list("Literary classics", 5, 9)}${list("Fun books", 2, 6)}`;
   const page = `<div class="top"><span class="label">‹ your lists</span></div><h1 style="margin-bottom:16px">literary classics</h1><div class="between" style="font-size:12.5px;line-height:16px"><span>5 of 9 read</span><span>56%</span></div><div class="bar"><i style="width:56%"></i></div>
     <div class="tabs"><span class="label on">To read · 4</span><span class="label">Read · 5</span></div>${row(mine[0], 1)}${row(mine[2], 1)}${row(["Jane Eyre", "Charlotte Brontë", 1], 1).replace('"row"', '"row open"')}<div class="actions"><span class="btn">start reading</span><span class="btn">finished it</span><span class="btn">delete</span></div>${row(["Dubliners", "James Joyce", 4], 1)}`;
   const friend = `<div class="top"><span class="label">‹ your lists</span><span class="label">@milo</span></div><h1>milo's books</h1>${sec("Reading now")}${row(["Dracula", "Bram Stoker", 2, 12])}${row(["Little Women", "Louisa May Alcott", 4, 3])}${sec("milo's lists")}${list("Scary ones", 3, 7)}${list("Comfort reads", 4, 5)}`;
   document.getElementById("w").innerHTML = [
-    ["Start page A: simple rows", "Your books look like they do in your lists, with the day on the right.", home(mine.map((b) => row(b)).join(""))],
-    ["Start page B: your books, bigger", "Your striped books stand side by side, up to three per line.", home(shelf)],
-    ["In a list", "Several books can have the badge, and it counts the days. Starting one no longer stops the others.", page],
+    ["Start page", "Friends first, as before but without the book images. Your own books below.", home],
+    ["In a list", "Several books can have the badge. The day is on the right, in the same grey.", page],
     ["A friend's page", "Shows everything they're reading, not just one book.", friend],
   ].map(([t, d, h]) => `<section><p class="note"><b>${t}</b>${d}</p><div class="phone">${h}</div></section>`).join("");
 </script>

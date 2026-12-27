@@ -39,3 +39,4 @@ One line each is enough.
 - Star rating mockup: the AI added radio circles on the right of each rating option; Larissa found them super weird. Removed, the whole line is the button.
 - Star ratings built: 5 stars before the rating text in lists and on the rating screen (replacing the numbers 1–5). The picked line stays black, the others fade.
 - Stats now list the books behind the numbers. Two mockups: tabs (this month / this year) or a chart built from the striped books. The AI recommended the chart; Larissa picked the tabs.
+- Reading several books at once, mockup round 1: the AI redesigned the friends section and put your own books above it, and put the days inside the badge. Larissa: keep friends at the top and as before (minus the book images), own books below as simple rows, days in grey on the right everywhere.

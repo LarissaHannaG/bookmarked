@@ -1,6 +1,7 @@
-import { BookCover } from "../components/BookCover";
+import { BookInfo } from "../components/BookInfo";
 import { Progress } from "../components/Progress";
 import { getListSummaries, getProfileByUsername, getReadingNow } from "../lib/api";
+import { readingDay } from "../lib/days";
 import { useAsync } from "../lib/useAsync";
 
 export function FriendProfile({ username }: { username: string }) {
@@ -21,17 +22,10 @@ export function FriendProfile({ username }: { username: string }) {
       <h1 className="title">{first}'s books</h1>
       <section>
         <span className="label section-label">Reading now</span>
-        {reading ? (
-          <a className="row" href={`#/list/${reading.list_id}`}>
-            <BookCover color={reading.color} />
-            <span className="row-main">
-              <span className="serif lead" style={{ display: "block" }}>{reading.title}</span>
-              {reading.author && <span className="caption">{reading.author}</span>}
-            </span>
-          </a>
-        ) : (
-          <p className="empty">Nothing right now.</p>
-        )}
+        {reading.length === 0 && <p className="empty">Nothing right now.</p>}
+        {reading.map((b) => (
+          <a key={b.id} className="row" href={`#/list/${b.list_id}`}><BookInfo book={b} end={readingDay(b.started_at)} /></a>
+        ))}
       </section>
       <section className="section">
         <span className="label section-label">{first}'s lists</span>

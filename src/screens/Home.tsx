@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { BookCover } from "../components/BookCover";
+import { BookInfo } from "../components/BookInfo";
 import { Progress } from "../components/Progress";
-import { createList, getFriendsReading, getListSummaries } from "../lib/api";
+import { createList, getFriendsReading, getListSummaries, getReadingNow } from "../lib/api";
+import { readingDay } from "../lib/days";
 import { go } from "../lib/router";
 import { useMe } from "../lib/session";
 import { useAsync } from "../lib/useAsync";
@@ -10,6 +11,7 @@ export function Home() {
   const me = useMe();
   const lists = useAsync(() => getListSummaries(me.id), [me.id]);
   const friends = useAsync(() => getFriendsReading(me.id), [me.id]);
+  const reading = useAsync(() => getReadingNow(me.id), [me.id]);
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
@@ -56,8 +58,18 @@ export function Home() {
               {" · "}
               <span className="serif">{book.title}</span>
             </span>
-            <BookCover color={book.color} width={14} height={20} />
+            <span className="caption row-end">{readingDay(book.started_at)}</span>
           </a>
+        ))}
+      </section>
+
+      <section className="section">
+        <span className="label section-label">You're reading now</span>
+        {reading.loading && !reading.data && <p className="empty">…</p>}
+        {reading.error && <p className="error">{reading.error}</p>}
+        {reading.data?.length === 0 && <p className="empty">Nothing right now. Open a list and tap a book to start reading.</p>}
+        {reading.data?.map((b) => (
+          <a key={b.id} className="row" href={`#/list/${b.list_id}`}><BookInfo book={b} end={readingDay(b.started_at)} /></a>
         ))}
       </section>
 

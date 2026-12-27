@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { BookCover } from "../components/BookCover";
+import { BookInfo } from "../components/BookInfo";
 import { Progress } from "../components/Progress";
 import { Stars } from "../components/Stars";
 import { addBook, deleteBook, deleteList, getBooks, getList, moveBackToRead, setReadingNow, stopReading } from "../lib/api";
+import { readingDay } from "../lib/days";
 import { ratingLabel } from "../lib/ratings";
 import { go } from "../lib/router";
 import { useMe } from "../lib/session";
@@ -105,16 +106,12 @@ export function ListPage({ id }: { id: string }) {
 
 function BookRow({ book, mine, open, onToggle, run }: { book: Book; mine: boolean; open: boolean; onToggle: () => void; run: (fn: () => Promise<unknown>) => Promise<void> }) {
   const rating = ratingLabel(book.rating);
+  const readingNow = book.reading_now && book.status === "to_read";
   const body = (
-    <>
-      <BookCover color={book.color} />
-      <span className="row-main">
-        <span className="serif lead" style={{ display: "block" }}>{book.title}</span>
-        {book.author && <span className="caption" style={{ display: "block" }}>{book.author}</span>}
-        {book.reading_now && book.status === "to_read" && <span className="tag label">Reading now</span>}
-        {book.rating && <span className="caption verdict"><Stars rating={book.rating} />“{rating}”</span>}
-      </span>
-    </>
+    <BookInfo book={book} end={readingNow && readingDay(book.started_at)}>
+      {readingNow && <span className="tag label">Reading now</span>}
+      {book.rating && <span className="caption verdict"><Stars rating={book.rating} />“{rating}”</span>}
+    </BookInfo>
   );
   if (!mine) return <div className="row">{body}</div>;
   return (

@@ -95,9 +95,8 @@ export async function addBook(ownerId: string, listId: string, title: string, au
   must(await supabase.from("books").insert({ owner_id: ownerId, list_id: listId, title: title.trim(), author: author.trim(), color }));
 }
 
-/** Only one "reading now" per person: clear the old one first. */
+/** Several books can be "reading now". Picking one up again keeps its first start date. */
 export async function setReadingNow(book: Book) {
-  must(await supabase.from("books").update({ reading_now: false }).eq("owner_id", book.owner_id).eq("reading_now", true));
   must(
     await supabase
       .from("books")
@@ -120,16 +119,20 @@ export async function finishBook(id: string, rating: number, finishedAt: string)
   );
 }
 
+/** Also forgets the start date, so reading it again begins at day 1. */
 export async function moveBackToRead(id: string) {
-  must(await supabase.from("books").update({ status: "to_read", reading_now: false, finished_at: null, rating: null }).eq("id", id));
+  must(await supabase.from("books").update({ status: "to_read", reading_now: false, started_at: null, finished_at: null, rating: null }).eq("id", id));
 }
 
 export async function deleteBook(id: string) {
   must(await supabase.from("books").delete().eq("id", id));
 }
 
-export async function getReadingNow(ownerId: string): Promise<Book | null> {
-  return must(await supabase.from("books").select(BOOK_FIELDS).eq("owner_id", ownerId).eq("reading_now", true).eq("status", "to_read").maybeSingle());
+/** Everything someone is reading now, the longest-running book first. */
+export async function getReadingNow(ownerId: string): Promise<Book[]> {
+  return must(
+    await supabase.from("books").select(BOOK_FIELDS).eq("owner_id", ownerId).eq("reading_now", true).eq("status", "to_read").order("started_at"),
+  );
 }
 
 export async function getFinishedBooks(ownerId: string): Promise<Book[]> {
@@ -167,11 +170,17 @@ export async function getFriendsReading(userId: string): Promise<{ following: nu
   const friends = await getFollowing(userId);
   if (friends.length === 0) return { following: 0, reading: [] };
   const books = must(
-    await supabase.from("books").select("id,title,author,color,owner_id").in("owner_id", friends.map((f) => f.id)).eq("reading_now", true).eq("status", "to_read"),
-  ) as (Pick<Book, "id" | "title" | "author" | "color"> & { owner_id: string })[];
+    await supabase
+      .from("books")
+      .select("id,title,started_at,owner_id")
+      .in("owner_id", friends.map((f) => f.id))
+      .eq("reading_now", true)
+      .eq("status", "to_read")
+      .order("started_at"),
+  ) as (FriendReading["book"] & { owner_id: string })[];
   const byId = new Map(friends.map((f) => [f.id, f]));
   return {
     following: friends.length,
-    reading: books.map(({ owner_id, ...book }) => ({ book, friend: byId.get(owner_id)! })).sort((a, b) => a.friend.display_name.localeCompare(b.friend.display_name)),
+    reading: books.map(({ owner_id, ...book }) => ({ book, friend: byId.get(owner_id)! })).sort((a, b) => a.friend.display_name.localeCompare(b.friend.display_name) || a.friend.id.localeCompare(b.friend.id)),
   };
 }

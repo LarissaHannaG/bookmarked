@@ -16,4 +16,4 @@ export type Book = {
 };
 export type List = { id: string; owner_id: string; name: string; created_at: string };
 export type ListSummary = List & { total: number; read: number };
-export type FriendReading = { book: Pick<Book, "id" | "title" | "author" | "color">; friend: Profile };
+export type FriendReading = { book: Pick<Book, "id" | "title" | "started_at">; friend: Profile };

@@ -54,8 +54,6 @@ create table public.books (
 );
 create index on public.books (list_id);
 create index on public.books (owner_id, finished_at);
--- Only one "reading now" book per person.
-create unique index one_reading_now_per_user on public.books (owner_id) where reading_now;
 
 -- ---------- Follows ----------
 create table public.follows (

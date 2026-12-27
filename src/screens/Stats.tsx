@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookCover } from "../components/BookCover";
+import { BookInfo } from "../components/BookInfo";
 import { getFinishedBooks } from "../lib/api";
 import { useMe } from "../lib/session";
 import type { Book } from "../lib/types";
@@ -77,12 +77,7 @@ function FinishedRow({ book }: { book: Book }) {
   const day = new Date(book.finished_at!);
   return (
     <div className="row">
-      <BookCover color={book.color} />
-      <span className="row-main">
-        <span className="serif lead" style={{ display: "block" }}>{book.title}</span>
-        {book.author && <span className="caption" style={{ display: "block" }}>{book.author}</span>}
-      </span>
-      <span className="caption row-end">{day.getDate()} {MONTHS[day.getMonth()].slice(0, 3)}</span>
+      <BookInfo book={book} end={`${day.getDate()} ${MONTHS[day.getMonth()].slice(0, 3)}`} />
     </div>
   );
 }

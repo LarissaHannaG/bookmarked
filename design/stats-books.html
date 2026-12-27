@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bookmarked: books in the stats, two options</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..500,100&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Mockup only. Values copied from design/tokens.ts and src/index.css. */
+  :root { --butter: #F7E594; --ink: #1C1917; --muted: #1C1917BF; --line: #1C19174D; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: var(--ink); font: 400 15px/21px Figtree, sans-serif; padding: 32px 16px 48px; -webkit-font-smoothing: antialiased; }
+  .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 375px)); gap: 40px 48px; justify-content: center; align-items: start; }
+  .serif, h1 { font-family: Fraunces, Georgia, serif; font-weight: 380; font-variation-settings: "SOFT" 100, "opsz" 48; letter-spacing: -.015em; }
+  h1 { font-size: 36px; line-height: 36px; }
+  .huge { font-size: 112px; line-height: 96px; letter-spacing: -.04em; margin-top: 16px; }
+  .lead { font-size: 19px; line-height: 23px; display: block; }
+  .label { font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: .16em; text-transform: uppercase; }
+  .cap { font-size: 12.5px; line-height: 16px; display: block; color: var(--muted); }
+  .note { margin-bottom: 12px; min-height: 63px; } .note b { font-weight: 600; display: block; }
+  .phone { background: var(--butter); min-height: 760px; border-radius: 32px; padding: 24px 22px 32px; }
+  .top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button.label { font-weight: 600; font-size: 10px; line-height: 14px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+  .chart { display: flex; gap: 5px; margin-top: 24px; }
+  .chart > * { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
+  .chart .m { font-size: 9px; font-weight: 600; line-height: 21px; text-align: center; margin-top: 2px; }
+  .chart .now .m { text-decoration: underline; text-underline-offset: 2px; }
+  .a .chart > * { height: 87px; } .a .chart i { background: var(--ink); border-radius: 2px 2px 0 0; }
+  .b .chart > * { height: 117px; } .b .chart i { height: 28px; border-radius: 3px; }
+  .b .chart .off { opacity: .35; }
+  .cover, .b .chart i { background: repeating-linear-gradient(90deg, var(--a) 0 5px, var(--b) 5px 10px); }
+  .cover { width: 26px; height: 38px; border-radius: 3px; flex: none; }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid; }
+  .stats { margin-top: 24px; border-top: 1px solid; }
+  .tabs { display: flex; gap: 24px; margin-top: 24px; border-bottom: 1px solid; }
+  .tabs button { min-height: 44px; opacity: .5; } .tabs [aria-selected=true] { opacity: 1; box-shadow: inset 0 -2px 0 var(--ink); }
+  .head { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-top: 16px; border-bottom: 1px solid; }
+  .head button { min-height: 44px; }
+  .month { display: block; padding: 20px 0 7px; border-bottom: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .row .cap:last-child { margin-left: auto; flex: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section><p class="note"><b>A: two tabs</b>The chart stays as it is. Switch between this month and this year.</p><div class="phone a" id="a"></div></section>
+  <section><p class="note"><b>B: the chart is made of your books</b>Every block is one book. Tap a month to see only its books.</p><div class="phone b" id="b"></div></section>
+</div>
+<script>
+  const names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const colors = [["#E2553A","#EFA293"],["#8FB996","#C1D8C5"],["#570301","#A37473"],["#BAD6FD","#D9E8FE"],["#F5BAD5","#FAD9E8"],["#B9A4E0","#D8CDEE"]];
+  // sample books, newest first: title, author, month, day
+  const books = [["Emma","Jane Austen",11,21],["Jane Eyre","Charlotte Brontë",11,6],["Frankenstein","Mary Shelley",10,18],["Dracula","Bram Stoker",9,30],
+    ["The Great Gatsby","F. Scott Fitzgerald",9,14],["Middlemarch","George Eliot",9,2],["Moby-Dick","Herman Melville",7,9],["Little Women","Louisa May Alcott",5,23],["Dubliners","James Joyce",2,11]]
+    .map(([t, a, m, d], i) => ({ t, a, m, d, c: `--a:${colors[i % 6][0]};--b:${colors[i % 6][1]}` }));
+  const NOW = 11, of = (m) => books.filter((b) => b.m === m);
+  const row = (b) => `<div class="row"><span class="cover" style="${b.c}"></span><div><span class="serif lead">${b.t}</span><span class="cap">${b.a}</span></div><span class="cap">${b.d} ${names[b.m].slice(0, 3)}</span></div>`;
+  const list = (m) => m != null ? of(m).map(row).join("") : [...new Set(books.map((b) => b.m))].map((x) => `<span class="label month">${names[x]}</span>` + of(x).map(row).join("")).join("");
+  const intro = `<div class="top"><span class="label">‹ your lists</span><span class="label">stats · 2026</span></div><div class="huge serif">${books.length}</div><h1>books read this year.</h1>`;
+  const stat = (l, v) => `<div class="stat"><span class="label">${l}</span><span class="serif lead">${v}</span></div>`;
+  const max = Math.max(...names.map((_, m) => of(m).length));
+  const a = document.getElementById("a"), b = document.getElementById("b");
+  function drawA(tab) {
+    a.innerHTML = intro + `<div class="chart">${names.map((n, m) => `<div class="${m === NOW ? "now" : ""}"><i style="height:${of(m).length / max * 64}px"></i><span class="m">${n[0]}</span></div>`).join("")}</div>
+      <div class="stats">${stat("Average per book", "11 days")}</div>
+      <div class="tabs" role="tablist">${[["month", `This month · ${of(NOW).length}`], ["year", `This year · ${books.length}`]].map(([k, l]) => `<button role="tab" class="label" data-k="${k}" aria-selected="${k === tab}">${l}</button>`).join("")}</div>${list(tab === "month" ? NOW : null)}`;
+  }
+  function drawB(m) {
+    b.innerHTML = intro + `<div class="chart">${names.map((n, i) => `<button data-m="${i}" ${of(i).length ? "" : "disabled"} aria-label="${n}: ${of(i).length} books" class="${i === NOW ? "now " : ""}${m != null && m !== i ? "off" : ""}">${of(i).map((x) => `<i style="${x.c}"></i>`).join("")}<span class="m">${n[0]}</span></button>`).join("")}</div>
+      <div class="stats">${stat("This month", of(NOW).length + " books")}${stat("Average per book", "11 days")}</div>
+      ${m == null ? list(null) : `<div class="head"><span class="label">${names[m]}</span><button class="label" data-m="all">whole year</button></div>${list(m)}`}`;
+  }
+  let sel = null;
+  a.onclick = (e) => { const t = e.target.closest("[data-k]"); if (t) drawA(t.dataset.k); };
+  b.onclick = (e) => { const t = e.target.closest("[data-m]"); if (!t) return; const m = t.dataset.m; sel = m === "all" || +m === sel ? null : +m; drawB(sel); };
+  drawA("month"); drawB(null);
+</script>
+</body>
+</html>

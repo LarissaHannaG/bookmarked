@@ -35,11 +35,13 @@
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
   .slot { flex: none; width: var(--w); height: var(--h); border: 1px dashed; border-radius: 3px; }
   .prompt { border-top: 1px solid; border-bottom-color: var(--ink); margin-bottom: 24px; } .minis { display: flex; gap: 4px; }
-  .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .shelf .cover, .shelf .slot { display: block; margin-bottom: 8px; } .shelf .serif { font-size: 15px; line-height: 18px; display: block; margin-bottom: 2px; } .shelf .cap { display: block; }
   .num { font-size: 36px; line-height: 38px; width: 26px; flex: none; }
-  button.row { width: 100%; } .full button.row[aria-pressed=false] > * { opacity: .5; }
-  .done { min-height: 44px; padding: 0 22px; font-size: 15px; margin: 32px auto 0; display: flex; width: max-content; }
+  button.row { width: 100%; } .full button.row > * { opacity: .5; }
+  .stars { display: inline-flex; gap: 2px; } .stars svg { width: 14px; height: 14px; display: block; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; } .stars .f { fill: var(--ink); }
+  .main > .verdict { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--ink); }
+  input { width: 100%; min-height: 48px; font: 400 16px/21px Figtree, sans-serif; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; outline: none; padding: 0; }
+  input::placeholder { color: var(--muted); opacity: 1; } input:focus { border-bottom: 2px solid var(--ink); }
+  .empty { padding: 16px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -49,28 +51,42 @@
   const size = (w, h) => `--w:${w}px;--h:${h}px`;
   const cover = (c, w = 26, h = 38) => `<span class="cover" style="--a:${C[c][0]};--b:${C[c][1]};${size(w, h)}"></span>`;
   const slot = (w, h) => `<span class="slot" style="${size(w, h)}"></span>`;
-  const read = [["Pride and Prejudice", "Jane Austen", 0], ["Jane Eyre", "Charlotte Brontë", 3], ["The Great Gatsby", "F. Scott Fitzgerald", 2], ["Frankenstein", "Mary Shelley", 5], ["Beloved", "Toni Morrison", 1], ["Moby-Dick", "Herman Melville", 4]];
+  const words = ["meh", "it was okay", "enjoyed it", "loved it", "obsessed"];
+  const stars = (n) => `<span class="stars">${words.map((_, i) => `<svg viewBox="0 0 24 24" class="${i < n ? "f" : ""}"><path d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4L2.8 9.6l6.4-.9z"/></svg>`).join("")}</span>`;
+  // sample books you've read: title, author, colour, rating (highest first)
+  const read = [["Jane Eyre", "Charlotte Brontë", 3, 5], ["Beloved", "Toni Morrison", 1, 5], ["Pride and Prejudice", "Jane Austen", 0, 5], ["Emma", "Jane Austen", 5, 4], ["Rebecca", "Daphne du Maurier", 4, 4], ["The Great Gatsby", "F. Scott Fitzgerald", 2, 3], ["Persuasion", "Jane Austen", 1, 3], ["Frankenstein", "Mary Shelley", 5, 2], ["Moby-Dick", "Herman Melville", 4, 1]];
   const milo = [["Dracula", "Bram Stoker", 2], ["The Hobbit", "J.R.R. Tolkien", 1], ["Rebecca", "Daphne du Maurier", 4]];
-  const info = ([t, a, c]) => `${cover(c)}<div class="main"><span class="serif lead">${t}</span><span class="cap">${a}</span></div>`;
+  const info = ([t, a, c, r]) => `${cover(c)}<div class="main"><span class="serif lead">${t}</span><span class="cap">${a}</span>${r ? `<span class="cap verdict">${stars(r)}“${words[r - 1]}”</span>` : ""}</div>`;
   const row = (b, end = "") => `<div class="row">${info(b)}${end && `<span class="cap day">${end}</span>`}</div>`;
   const sec = (l) => `<span class="label sec">${l}</span>`;
   const list = (n, r, t) => `<div class="list"><div class="between"><span class="serif lead">${n}</span><span class="cap">${r} of ${t}</span></div><div class="bar"><i style="width:${r / t * 100}%"></i></div></div>`;
   const pal = (n, t, d) => `<div class="row"><span class="avatar">${n[0]}</span><div class="main"><b>${n}</b> · <span class="serif">${t}</span></div><span class="cap day">day ${d}</span></div>`;
-  const shelf = (books) => `<div class="shelf">${[0, 1, 2].map((i) => books[i] ? `<div>${cover(books[i][2], 64, 94)}<span class="serif">${books[i][0]}</span><span class="cap">${books[i][1]}</span></div>` : `<div>${slot(64, 94)}<span class="cap">no. ${i + 1}</span></div>`).join("")}</div>`;
+  const numbered = (i, inner, attr = "") => `<${attr ? "button" : "div"} class="row" ${attr}><span class="serif num">${i + 1}</span>${inner}</${attr ? "button" : "div"}>`;
   const home = (prompt) => `<div class="top"><span class="label">bookmarked</span><span class="label">top 3</span><span class="label">stats</span><span class="label">friends</span></div><h1>hi larissa,</h1>${prompt}${sec("Friends reading now")}${pal("Milo", "Little Women", 3)}${pal("Tess", "Moby-Dick", 41)}${sec("You're reading now")}${row(["Middlemarch", "George Eliot", 0], "day 23")}${sec("Your lists")}${list("Literary classics", 5, 9)}${list("Fun books", 1, 6)}`;
   const prompt = `<div class="row prompt"><span class="minis">${slot(14, 20).repeat(3)}</span><div class="main serif lead">pick your top 3 books</div><span>→</span></div>`;
-  const friend = (top) => `<div class="top"><span class="label">‹ your lists</span><span class="label">@milo</span></div><h1>milo's books</h1>${sec("milo's top 3")}${top}${sec("Reading now")}${row(["Little Women", "Louisa May Alcott", 4], "day 3")}${sec("milo's lists")}${list("Scary ones", 3, 7)}${list("Comfort reads", 4, 5)}`;
-  let picks = [1, 4];
-  const pick = () => `<div class="top"><span class="label">‹ your lists</span></div><h1>your top 3</h1>${shelf(picks.map((i) => read[i]))}${sec("Pick from the books you've read")}<div class="${picks.length === 3 ? "full" : ""}">${read.map((b, i) => { const n = picks.indexOf(i); return `<button class="row" data-i="${i}" aria-pressed="${n >= 0}">${info(b)}${n >= 0 ? `<span class="cap day">no. ${n + 1}</span>` : ""}</button>`; }).join("")}</div><span class="btn done">save</span>`;
-  document.getElementById("w").innerHTML = [
-    ["Start page, nothing picked yet", "A line under the greeting invites you to pick. It disappears once you have.", home(prompt)],
-    ["Start page, after picking", "Your top 3 is one tap away, in the menu at the top.", home("")],
-    ["Your top 3 (tap the books)", "The order you tap is the order they're in. Tap a book again to take it out.", `<div id="p"></div>`],
-    ["Friend's page A: big books", "Their top 3 stands side by side at the top.", friend(shelf(milo))],
-    ["Friend's page B: numbered rows", "The same simple rows as everywhere, with big numbers.", friend(milo.map((b, i) => `<div class="row"><span class="serif num">${i + 1}</span>${info(b)}</div>`).join(""))],
-  ].map(([t, d, h]) => `<section><p class="note"><b>${t}</b>${d}</p><div class="phone">${h}</div></section>`).join("");
-  const p = document.getElementById("p"); p.innerHTML = pick();
-  p.onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const i = +b.dataset.i; if (picks.includes(i)) picks = picks.filter((x) => x !== i); else if (picks.length < 3) picks.push(i); p.innerHTML = pick(); };
+  const friend = `<div class="top"><span class="label">‹ your lists</span><span class="label">@milo</span></div><h1>milo's books</h1>${sec("milo's top 3")}${milo.map((b, i) => numbered(i, info(b))).join("")}${sec("Reading now")}${row(["Little Women", "Louisa May Alcott", 4], "day 3")}${sec("milo's lists")}${list("Scary ones", 3, 7)}${list("Comfort reads", 4, 5)}`;
+  const screens = [
+    ["Start page, nothing picked yet", "The line under the greeting disappears once you've picked. Later you get there through the menu.", home(prompt)],
+    ["Your top 3", "Highest rated first. Tap a book to add it, tap it at the top to take it out.", `<div data-pick="0" data-q=""></div>`],
+    ["Your top 3, searching", "Type a title or an author and the list narrows down as you type.", `<div data-pick="0,1" data-q="jane"></div>`],
+    ["A friend's page", "Their top 3 as numbered rows, first thing on the page.", friend],
+  ];
+  document.getElementById("w").innerHTML = screens.map(([t, d, h]) => `<section><p class="note"><b>${t}</b>${d}</p><div class="phone">${h}</div></section>`).join("");
+  for (const el of document.querySelectorAll("[data-pick]")) {
+    let picks = el.dataset.pick.split(",").map(Number);
+    el.innerHTML = `<div class="top"><span class="label">‹ your lists</span></div><h1>your top 3</h1><div style="border-top:1px solid" class="mine"></div>${sec("Pick from the books you've read")}<input type="search" placeholder="Search by title or author" aria-label="Search your books" value="${el.dataset.q}"><div class="found"></div>`;
+    const input = el.querySelector("input"), found = el.querySelector(".found");
+    const draw = () => {
+      el.querySelector(".mine").innerHTML = [0, 1, 2].map((i) => picks[i] != null ? numbered(i, info(read[picks[i]].slice(0, 3)) + `<span class="cap day">remove</span>`, `data-out="${picks[i]}"`) : numbered(i, slot(26, 38) + `<span class="main cap">empty</span>`)).join("");
+      const q = input.value.trim().toLowerCase();
+      const hits = read.map((b, i) => [b, i]).filter(([b, i]) => !picks.includes(i) && (b[0] + " " + b[1]).toLowerCase().includes(q));
+      found.className = "found" + (picks.length === 3 ? " full" : "");
+      found.innerHTML = hits.map(([b, i]) => `<button class="row" data-in="${i}" ${picks.length === 3 ? "disabled" : ""}>${info(b)}</button>`).join("") || `<p class="empty">No other book you've read matches that.</p>`;
+    };
+    input.oninput = draw;
+    el.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.out) picks = picks.filter((x) => x !== +b.dataset.out); else if (picks.length < 3) { picks.push(+b.dataset.in); input.value = ""; } draw(); };
+    draw();
+  }
 </script>
 </body>
 </html>

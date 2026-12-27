@@ -41,3 +41,4 @@ One line each is enough.
 - Stats now list the books behind the numbers. Two mockups: tabs (this month / this year) or a chart built from the striped books. The AI recommended the chart; Larissa picked the tabs.
 - Reading several books at once, mockup round 1: the AI redesigned the friends section and put your own books above it, and put the days inside the badge. Larissa: keep friends at the top and as before (minus the book images), own books below as simple rows, days in grey on the right everywhere.
 - Reading now: several books at once, with the day count (start day = day 1), and your own books on the start page. Needs supabase/several-reading-now.sql run once, before going live.
+- Top 3 books, mockup round 1: the AI's picking page was one long unsorted list without ratings. Larissa: add a search, show the ratings, sort by highest rating, and use numbered rows instead of big books.

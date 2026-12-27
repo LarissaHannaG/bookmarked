@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bookmarked: reading several books at once</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..500,100&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Mockup only. Values copied from design/tokens.ts and src/index.css. */
+  :root { --butter: #F7E594; --ink: #1C1917; --muted: #1C1917BF; --line: #1C19174D; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: var(--ink); font: 400 15px/21px Figtree, sans-serif; padding: 32px 16px 48px; -webkit-font-smoothing: antialiased; }
+  .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 375px)); gap: 40px 36px; justify-content: center; }
+  .serif, h1 { font-family: Fraunces, Georgia, serif; font-weight: 380; font-variation-settings: "SOFT" 100, "opsz" 48; letter-spacing: -.015em; }
+  h1 { font-size: 36px; line-height: 36px; margin: 16px 0 24px; }
+  .lead { font-size: 19px; line-height: 23px; display: block; }
+  .label { font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: .16em; text-transform: uppercase; }
+  .sec { display: block; padding-bottom: 7px; border-bottom: 1px solid; } * + .sec { margin-top: 24px; } h1 + .sec { margin-top: 0; }
+  .cap { font-size: 12.5px; line-height: 16px; color: var(--muted); }
+  .note { margin-bottom: 12px; min-height: 63px; } .note b { font-weight: 600; display: block; }
+  .phone { background: var(--butter); min-height: 812px; border-radius: 32px; padding: 24px 22px 32px; }
+  .top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 16px; } .top span:first-child { margin-right: auto; }
+  .row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .main { flex: 1; min-width: 0; } .main > .cap { display: block; } .day { flex: none; white-space: nowrap; }
+  .cover { flex: none; width: var(--w, 26px); height: var(--h, 38px); border-radius: 3px; background: repeating-linear-gradient(90deg, var(--a) 0 5px, var(--b) 5px 10px); }
+  .avatar { width: 28px; height: 28px; border: 1px solid; border-radius: 99px; display: grid; place-items: center; flex: none; font-weight: 600; font-size: 10px; }
+  .friend { align-items: flex-start; } .friend b { font-weight: 600; line-height: 28px; display: block; }
+  .fb { display: flex; align-items: center; gap: 10px; min-height: 28px; } .fb .serif { flex: 1; min-width: 0; }
+  .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .shelf .cover { display: block; margin-bottom: 8px; } .shelf .serif { font-size: 15px; line-height: 18px; display: block; margin-bottom: 2px; }
+  .list { padding: 12px 0 13px; border-bottom: 1px solid var(--line); } .between { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .bar { height: 8px; border: 1px solid; border-radius: 99px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--ink); }
+  .tabs { display: flex; gap: 24px; margin-top: 24px; border-bottom: 1px solid; } .tabs span { line-height: 40px; opacity: .5; } .tabs .on { opacity: 1; box-shadow: inset 0 -2px 0 var(--ink); }
+  .tag { display: inline-block; border: 1px solid; border-radius: 99px; padding: 2px 8px; margin-top: 5px; }
+  .open { border-bottom: 0; } .actions { display: flex; gap: 8px; padding: 0 0 12px 38px; border-bottom: 1px solid var(--line); }
+  .btn { min-height: 36px; padding: 0 14px; font-size: 12.5px; border: 1px solid; border-radius: 99px; display: inline-flex; align-items: center; }
+</style>
+</head>
+<body>
+<div class="wrap" id="w"></div>
+<script>
+  const C = [["#E2553A","#EFA293"],["#8FB996","#C1D8C5"],["#570301","#A37473"],["#BAD6FD","#D9E8FE"],["#F5BAD5","#FAD9E8"],["#B9A4E0","#D8CDEE"]];
+  const cover = (c, w = 26, h = 38) => `<span class="cover" style="--a:${C[c][0]};--b:${C[c][1]};--w:${w}px;--h:${h}px"></span>`;
+  const mine = [["Middlemarch", "George Eliot", 0, 23], ["The Secret History", "Donna Tartt", 3, 6], ["Emma", "Jane Austen", 5, 1]];
+  const friends = [["Milo", [["Dracula", 2, 12], ["Little Women", 4, 3]]], ["Tess", [["Moby-Dick", 1, 41]]]];
+  const row = ([t, a, c, d], tag) => `<div class="row">${cover(c)}<div class="main"><span class="serif lead">${t}</span><span class="cap">${a}</span>${tag && d ? `<span class="tag label">Reading now · day ${d}</span>` : ""}</div>${!tag && d ? `<span class="cap day">day ${d}</span>` : ""}</div>`;
+  const sec = (l) => `<span class="label sec">${l}</span>`;
+  const list = (n, r, t) => `<div class="list"><div class="between"><span class="serif lead">${n}</span><span class="cap">${r} of ${t}</span></div><div class="bar"><i style="width:${r / t * 100}%"></i></div></div>`;
+  const friendRows = friends.map(([n, bs]) => `<div class="row friend"><span class="avatar">${n[0]}</span><div class="main"><b>${n}</b>${bs.map(([t, c, d]) => `<div class="fb"><span class="serif">${t}</span><span class="cap day">day ${d}</span>${cover(c, 14, 20)}</div>`).join("")}</div></div>`).join("");
+  const shelf = `<div class="shelf">${mine.map(([t, , c, d]) => `<div>${cover(c, 64, 94)}<span class="serif">${t}</span><span class="cap">day ${d}</span></div>`).join("")}</div>`;
+  const home = (own) => `<div class="top"><span class="label">bookmarked</span><span class="label">stats</span><span class="label">friends</span></div><h1>hi larissa,</h1>${sec("You're reading now")}${own}${sec("Friends reading now")}${friendRows}${sec("Your lists")}${list("Literary classics", 5, 9)}${list("Fun books", 2, 6)}`;
+  const page = `<div class="top"><span class="label">‹ your lists</span></div><h1 style="margin-bottom:16px">literary classics</h1><div class="between" style="font-size:12.5px;line-height:16px"><span>5 of 9 read</span><span>56%</span></div><div class="bar"><i style="width:56%"></i></div>
+    <div class="tabs"><span class="label on">To read · 4</span><span class="label">Read · 5</span></div>${row(mine[0], 1)}${row(mine[2], 1)}${row(["Jane Eyre", "Charlotte Brontë", 1], 1).replace('"row"', '"row open"')}<div class="actions"><span class="btn">start reading</span><span class="btn">finished it</span><span class="btn">delete</span></div>${row(["Dubliners", "James Joyce", 4], 1)}`;
+  const friend = `<div class="top"><span class="label">‹ your lists</span><span class="label">@milo</span></div><h1>milo's books</h1>${sec("Reading now")}${row(["Dracula", "Bram Stoker", 2, 12])}${row(["Little Women", "Louisa May Alcott", 4, 3])}${sec("milo's lists")}${list("Scary ones", 3, 7)}${list("Comfort reads", 4, 5)}`;
+  document.getElementById("w").innerHTML = [
+    ["Start page A: simple rows", "Your books look like they do in your lists, with the day on the right.", home(mine.map((b) => row(b)).join(""))],
+    ["Start page B: your books, bigger", "Your striped books stand side by side, up to three per line.", home(shelf)],
+    ["In a list", "Several books can have the badge, and it counts the days. Starting one no longer stops the others.", page],
+    ["A friend's page", "Shows everything they're reading, not just one book.", friend],
+  ].map(([t, d, h]) => `<section><p class="note"><b>${t}</b>${d}</p><div class="phone">${h}</div></section>`).join("");
+</script>
+</body>
+</html>

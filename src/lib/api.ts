@@ -119,9 +119,11 @@ export async function finishBook(id: string, rating: number, finishedAt: string)
   );
 }
 
-/** Also forgets the start date, so reading it again begins at day 1. */
-export async function moveBackToRead(id: string) {
+/** Also forgets the start date (reading it again begins at day 1) and takes it out of the top 3. */
+export async function moveBackToRead({ id, owner_id }: Book) {
   must(await supabase.from("books").update({ status: "to_read", reading_now: false, started_at: null, finished_at: null, rating: null }).eq("id", id));
+  const top = await getTopIds(owner_id);
+  if (top.includes(id)) await saveTopBooks(owner_id, top.filter((t) => t !== id));
 }
 
 export async function deleteBook(id: string) {
@@ -145,6 +147,30 @@ export async function getFinishedBooks(ownerId: string): Promise<Book[]> {
       .not("finished_at", "is", null)
       .order("finished_at", { ascending: false }),
   );
+}
+
+// ---------- top 3 ----------
+let saving: Promise<unknown> = Promise.resolve(); // quick taps save one after the other, and reads wait for them
+
+async function getTopIds(ownerId: string): Promise<string[]> {
+  await saving.catch(() => {});
+  return (must(await supabase.from("profiles").select("top_books").eq("id", ownerId).single()) as { top_books: string[] }).top_books;
+}
+
+/** Someone's top 3 in their order. Skips books that were deleted or are no longer read. */
+export async function getTopBooks(ownerId: string): Promise<Book[]> {
+  const ids = await getTopIds(ownerId);
+  if (ids.length === 0) return [];
+  const books: Book[] = must(await supabase.from("books").select(BOOK_FIELDS).in("id", ids).eq("owner_id", ownerId).eq("status", "read"));
+  return books.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+}
+
+export function saveTopBooks(ownerId: string, ids: string[]): Promise<void> {
+  const save = saving.catch(() => {}).then(async () => {
+    must(await supabase.from("profiles").update({ top_books: ids }).eq("id", ownerId));
+  });
+  saving = save;
+  return save;
 }
 
 // ---------- friends ----------

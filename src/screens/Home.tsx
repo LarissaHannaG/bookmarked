@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { BookInfo } from "../components/BookInfo";
 import { Progress } from "../components/Progress";
-import { createList, getFriendsReading, getListSummaries, getReadingNow } from "../lib/api";
+import { createList, getFriendsReading, getListSummaries, getReadingNow, getTopBooks } from "../lib/api";
 import { readingDay } from "../lib/days";
 import { go } from "../lib/router";
 import { useMe } from "../lib/session";
@@ -12,6 +12,7 @@ export function Home() {
   const lists = useAsync(() => getListSummaries(me.id), [me.id]);
   const friends = useAsync(() => getFriendsReading(me.id), [me.id]);
   const reading = useAsync(() => getReadingNow(me.id), [me.id]);
+  const top = useAsync(() => getTopBooks(me.id), [me.id]);
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
@@ -34,11 +35,20 @@ export function Home() {
       <div className="top">
         <span className="label">bookmarked</span>
         <nav>
+          <a className="label label-link" href="#/top">top 3</a>
           <a className="label label-link" href="#/stats">stats</a>
           <a className="label label-link" href="#/friends">friends</a>
         </nav>
       </div>
       <h1 className="title">hi {me.display_name.split(" ")[0].toLowerCase()},</h1>
+
+      {top.data?.length === 0 && lists.data?.some((l) => l.read > 0) && (
+        <a className="row prompt" href="#/top">
+          <span className="slots" aria-hidden><i className="slot" /><i className="slot" /><i className="slot" /></span>
+          <span className="row-main serif lead">pick your top 3 books</span>
+          <span aria-hidden>→</span>
+        </a>
+      )}
 
       <section>
         <span className="label section-label">Friends reading now</span>

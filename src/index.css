@@ -139,6 +139,16 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
 /* ---------- book cover ---------- */
 .cover { display: inline-block; flex: 0 0 auto; border-radius: var(--radius-sm); }
 
+/* ---------- top 3 ---------- */
+.num { flex: 0 0 auto; width: 26px; font-size: var(--type-title-size); line-height: var(--type-title-line); }
+.slot { flex: 0 0 auto; width: 26px; height: 38px; border: var(--stroke-hairline) dashed var(--color-line-strong); border-radius: var(--radius-sm); }
+.slots { display: flex; gap: var(--space-xs); }
+.slots .slot { width: 14px; height: 20px; }
+.prompt { border-top: var(--stroke-hairline) solid var(--color-line-strong); border-bottom-color: var(--color-line-strong); margin-bottom: var(--space-lg); }
+.ruled { border-top: var(--stroke-hairline) solid var(--color-line-strong); }
+.row:disabled { cursor: default; }
+.row:disabled > * { opacity: var(--opacity-faded); }
+
 /* ---------- stats ---------- */
 .huge { font-size: var(--type-display-size); line-height: var(--type-display-line); letter-spacing: var(--tracking-huge); margin-top: var(--space-md); }
 .bars { display: flex; align-items: flex-end; gap: 5px; height: 64px; margin-top: var(--space-lg); }

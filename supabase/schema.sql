@@ -6,6 +6,7 @@ create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   username text unique not null check (username ~ '^[a-z0-9_]{3,20}$'),
   display_name text not null,
+  top_books uuid[] not null default '{}' check (cardinality(top_books) <= 3), -- book ids, no. 1 first
   created_at timestamptz not null default now()
 );
 

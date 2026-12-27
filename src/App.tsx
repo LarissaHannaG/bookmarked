@@ -12,6 +12,7 @@ import { Friends } from "./screens/Friends";
 import { Home } from "./screens/Home";
 import { ListPage } from "./screens/ListPage";
 import { Stats } from "./screens/Stats";
+import { TopThree } from "./screens/TopThree";
 
 export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -52,6 +53,7 @@ function Router() {
   if ((p = match("/list/:id", route))) return <ListPage key={route} id={p.id} />;
   if ((p = match("/book/:id/finish", route))) return <Finish id={p.id} />;
   if ((p = match("/u/:username", route))) return <FriendProfile username={p.username} />;
+  if (route === "/top") return <TopThree />;
   if (route === "/stats") return <Stats />;
   if (route === "/friends") return <Friends />;
   return <Home />;

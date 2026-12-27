@@ -12,7 +12,8 @@ Fill this in on Monday, in about 10 minutes. Rough notes are fine.
   4. Mark the books you're reading right now, one or several (that's what friends see, with how many days you've been reading), then mark a book read: a quick 1–5 rating, worded playfully (that's the whole review), then the date you finished it (today by default, can be changed; stats use it).
   5. Start page: your lists with progress for each (e.g. 4 of 9 read), which books your friends are reading right now, and which ones you are.
   6. Stats: books read per year (and per month), and how long a book takes you, plus which books were finished this month / this year. Nothing else.
-  7. Follow a friend and see their lists and what they're reading now (all lists are visible to friends in v1)
+  7. Pick your top 3 from the books you've read (a line on the start page asks you to until you have)
+  8. Follow a friend and see their top 3, their lists and what they're reading now (all lists are visible to friends in v1)
 - **Explicitly not in v1:** (park ideas here so they don't sneak in)
   - Shelves (want to read / reading / read as a separate system): replaced by lists
   - Real book covers: every book is a striped rectangle instead

@@ -1,10 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { BookInfo } from "../components/BookInfo";
 import { Progress } from "../components/Progress";
-import { Stars } from "../components/Stars";
+import { Verdict } from "../components/Stars";
 import { addBook, deleteBook, deleteList, getBooks, getList, moveBackToRead, setReadingNow, stopReading } from "../lib/api";
 import { readingDay } from "../lib/days";
-import { ratingLabel } from "../lib/ratings";
 import { go } from "../lib/router";
 import { useMe } from "../lib/session";
 import type { Book, BookStatus } from "../lib/types";
@@ -105,12 +104,11 @@ export function ListPage({ id }: { id: string }) {
 }
 
 function BookRow({ book, mine, open, onToggle, run }: { book: Book; mine: boolean; open: boolean; onToggle: () => void; run: (fn: () => Promise<unknown>) => Promise<void> }) {
-  const rating = ratingLabel(book.rating);
   const readingNow = book.reading_now && book.status === "to_read";
   const body = (
     <BookInfo book={book} end={readingNow && readingDay(book.started_at)}>
       {readingNow && <span className="tag label">Reading now</span>}
-      {book.rating && <span className="caption verdict"><Stars rating={book.rating} />“{rating}”</span>}
+      <Verdict rating={book.rating} />
     </BookInfo>
   );
   if (!mine) return <div className="row">{body}</div>;
@@ -122,7 +120,7 @@ function BookRow({ book, mine, open, onToggle, run }: { book: Book; mine: boolea
           {book.status === "to_read" && !book.reading_now && <button className="btn btn-small" onClick={() => run(() => setReadingNow(book))}>start reading</button>}
           {book.status === "to_read" && book.reading_now && <button className="btn btn-small" onClick={() => run(() => stopReading(book))}>stop reading</button>}
           {book.status === "to_read" && <button className="btn btn-small" onClick={() => go(`/book/${book.id}/finish`)}>finished it</button>}
-          {book.status === "read" && <button className="btn btn-small" onClick={() => run(() => moveBackToRead(book.id))}>mark as unread</button>}
+          {book.status === "read" && <button className="btn btn-small" onClick={() => run(() => moveBackToRead(book))}>mark as unread</button>}
           <button className="btn btn-small" onClick={() => confirm(`Delete "${book.title}"?`) && run(() => deleteBook(book.id))}>delete</button>
         </div>
       )}

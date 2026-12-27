@@ -37,3 +37,4 @@ One line each is enough.
 - Bug: finished book still showed 'Reading now'. Fix: chip and friends' 'reading now' only count unread books, 'mark as unread' clears it too, and a database trigger (fix-reading-now.sql) clears reading_now whenever a book is read.
 - Test accounts (Tess, Milo) deleted in Supabase; removed their local logins file and the demo books script.
 - Star rating mockup: the AI added radio circles on the right of each rating option; Larissa found them super weird. Removed, the whole line is the button.
+- Star ratings built: 5 stars before the rating text in lists and on the rating screen (replacing the numbers 1–5). The picked line stays black, the others fade.

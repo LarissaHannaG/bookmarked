@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { BookCover } from "../components/BookCover";
 import { Progress } from "../components/Progress";
+import { Stars } from "../components/Stars";
 import { addBook, deleteBook, deleteList, getBooks, getList, moveBackToRead, setReadingNow, stopReading } from "../lib/api";
 import { ratingLabel } from "../lib/ratings";
 import { go } from "../lib/router";
@@ -111,7 +112,7 @@ function BookRow({ book, mine, open, onToggle, run }: { book: Book; mine: boolea
         <span className="serif lead" style={{ display: "block" }}>{book.title}</span>
         {book.author && <span className="caption" style={{ display: "block" }}>{book.author}</span>}
         {book.reading_now && book.status === "to_read" && <span className="tag label">Reading now</span>}
-        {rating && <span className="caption" style={{ display: "block", color: "var(--color-ink)" }}>“{rating}”</span>}
+        {book.rating && <span className="caption verdict"><Stars rating={book.rating} />“{rating}”</span>}
       </span>
     </>
   );

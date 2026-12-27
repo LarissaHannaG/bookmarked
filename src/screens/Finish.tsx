@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { BookCover } from "../components/BookCover";
+import { Stars } from "../components/Stars";
 import { finishBook, getBook } from "../lib/api";
 import { RATINGS } from "../lib/ratings";
 import { go } from "../lib/router";
@@ -61,10 +62,10 @@ export function Finish({ id }: { id: string }) {
       {step === "rating" ? (
         <>
           <span className="label section-label">How was it?</span>
-          <div role="radiogroup" aria-label="Rating">
+          <div className={rating ? "ratings picked" : "ratings"} role="radiogroup" aria-label="Rating">
             {RATINGS.map((label, i) => (
               <button key={label} className="rating" role="radio" aria-checked={rating === i + 1} onClick={() => setRating(i + 1)}>
-                <span className="num">{i + 1}</span>
+                <Stars rating={i + 1} size="md" />
                 <span className="serif lead">{label}</span>
               </button>
             ))}

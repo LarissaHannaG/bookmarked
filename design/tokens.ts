@@ -50,6 +50,10 @@ export const tokens = {
 
   stroke: { hairline: 1, progress: 8 }, // px: line width, progress bar height
 
+  star: { sm: 14, md: 20, gap: 2, stroke: 1.5 }, // px: in a list / on the rating screen; stroke is on a 24-unit star
+
+  opacity: { faded: 0.5 }, // inactive tab, rating lines you didn't pick
+
   space: { xs: 4, sm: 8, md: 16, lg: 24, xl: 40, xxl: 64 },
 
   radius: { sm: 3, md: 3, lg: 3, pill: 999 }, // 3 = book covers; everything round is a pill

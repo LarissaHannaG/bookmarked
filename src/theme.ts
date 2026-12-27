@@ -23,6 +23,8 @@ export function applyTheme() {
   vars["--font-display"] = `${quote(t.font.display.family)}, Georgia, serif`;
   for (const [k, v] of Object.entries(t.tracking)) vars[`--tracking-${k}`] = v;
   for (const [k, v] of Object.entries(t.stroke)) vars[`--stroke-${k}`] = `${v}px`;
+  for (const [k, v] of Object.entries(t.star)) vars[`--star-${k}`] = k === "stroke" ? `${v}` : `${v}px`;
+  for (const [k, v] of Object.entries(t.opacity)) vars[`--opacity-${k}`] = `${v}`;
   t.books.forEach((b, i) => {
     vars[`--book-${i}-stripe`] = b.stripe;
     vars[`--book-${i}-light`] = b.light;

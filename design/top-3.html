@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bookmarked: top 3 books</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..500,100&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Mockup only. Values copied from design/tokens.ts and src/index.css. */
+  :root { --butter: #F7E594; --ink: #1C1917; --muted: #1C1917BF; --line: #1C19174D; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: var(--ink); font: 400 15px/21px Figtree, sans-serif; padding: 32px 16px 48px; -webkit-font-smoothing: antialiased; }
+  .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 375px)); gap: 40px 36px; justify-content: center; }
+  .serif, h1 { font-family: Fraunces, Georgia, serif; font-weight: 380; font-variation-settings: "SOFT" 100, "opsz" 48; letter-spacing: -.015em; }
+  h1 { font-size: 36px; line-height: 36px; margin: 16px 0 24px; }
+  .lead { font-size: 19px; line-height: 23px; display: block; }
+  .label { font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: .16em; text-transform: uppercase; }
+  .sec { display: block; padding-bottom: 7px; border-bottom: 1px solid; } * + .sec { margin-top: 24px; } h1 + .sec { margin-top: 0; }
+  .cap { font-size: 12.5px; line-height: 16px; color: var(--muted); }
+  .note { margin-bottom: 12px; min-height: 63px; } .note b { font-weight: 600; display: block; }
+  .phone { background: var(--butter); min-height: 812px; border-radius: 32px; padding: 24px 22px 32px; }
+  .top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 16px; } .top span:first-child { margin-right: auto; }
+  .row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .main { flex: 1; min-width: 0; } .main > .cap { display: block; } .day { flex: none; white-space: nowrap; }
+  .cover { flex: none; width: var(--w, 26px); height: var(--h, 38px); border-radius: 3px; background: repeating-linear-gradient(90deg, var(--a) 0 5px, var(--b) 5px 10px); }
+  .avatar { width: 28px; height: 28px; border: 1px solid; border-radius: 99px; display: grid; place-items: center; flex: none; font-weight: 600; font-size: 10px; }
+  .main b { font-weight: 600; }
+  .list { padding: 12px 0 13px; border-bottom: 1px solid var(--line); } .between { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .bar { height: 8px; border: 1px solid; border-radius: 99px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--ink); }
+  .tabs { display: flex; gap: 24px; margin-top: 24px; border-bottom: 1px solid; } .tabs span { line-height: 40px; opacity: .5; } .tabs .on { opacity: 1; box-shadow: inset 0 -2px 0 var(--ink); }
+  .tag { display: inline-block; border: 1px solid; border-radius: 99px; padding: 2px 8px; margin-top: 5px; }
+  .open { border-bottom: 0; } .actions { display: flex; gap: 8px; padding: 0 0 12px 38px; border-bottom: 1px solid var(--line); }
+  .btn { min-height: 36px; padding: 0 14px; font-size: 12.5px; border: 1px solid; border-radius: 99px; display: inline-flex; align-items: center; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+  .slot { flex: none; width: var(--w); height: var(--h); border: 1px dashed; border-radius: 3px; }
+  .prompt { border-top: 1px solid; border-bottom-color: var(--ink); margin-bottom: 24px; } .minis { display: flex; gap: 4px; }
+  .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .shelf .cover, .shelf .slot { display: block; margin-bottom: 8px; } .shelf .serif { font-size: 15px; line-height: 18px; display: block; margin-bottom: 2px; } .shelf .cap { display: block; }
+  .num { font-size: 36px; line-height: 38px; width: 26px; flex: none; }
+  button.row { width: 100%; } .full button.row[aria-pressed=false] > * { opacity: .5; }
+  .done { min-height: 44px; padding: 0 22px; font-size: 15px; margin: 32px auto 0; display: flex; width: max-content; }
+</style>
+</head>
+<body>
+<div class="wrap" id="w"></div>
+<script>
+  const C = [["#E2553A","#EFA293"],["#8FB996","#C1D8C5"],["#570301","#A37473"],["#BAD6FD","#D9E8FE"],["#F5BAD5","#FAD9E8"],["#B9A4E0","#D8CDEE"]];
+  const size = (w, h) => `--w:${w}px;--h:${h}px`;
+  const cover = (c, w = 26, h = 38) => `<span class="cover" style="--a:${C[c][0]};--b:${C[c][1]};${size(w, h)}"></span>`;
+  const slot = (w, h) => `<span class="slot" style="${size(w, h)}"></span>`;
+  const read = [["Pride and Prejudice", "Jane Austen", 0], ["Jane Eyre", "Charlotte Brontë", 3], ["The Great Gatsby", "F. Scott Fitzgerald", 2], ["Frankenstein", "Mary Shelley", 5], ["Beloved", "Toni Morrison", 1], ["Moby-Dick", "Herman Melville", 4]];
+  const milo = [["Dracula", "Bram Stoker", 2], ["The Hobbit", "J.R.R. Tolkien", 1], ["Rebecca", "Daphne du Maurier", 4]];
+  const info = ([t, a, c]) => `${cover(c)}<div class="main"><span class="serif lead">${t}</span><span class="cap">${a}</span></div>`;
+  const row = (b, end = "") => `<div class="row">${info(b)}${end && `<span class="cap day">${end}</span>`}</div>`;
+  const sec = (l) => `<span class="label sec">${l}</span>`;
+  const list = (n, r, t) => `<div class="list"><div class="between"><span class="serif lead">${n}</span><span class="cap">${r} of ${t}</span></div><div class="bar"><i style="width:${r / t * 100}%"></i></div></div>`;
+  const pal = (n, t, d) => `<div class="row"><span class="avatar">${n[0]}</span><div class="main"><b>${n}</b> · <span class="serif">${t}</span></div><span class="cap day">day ${d}</span></div>`;
+  const shelf = (books) => `<div class="shelf">${[0, 1, 2].map((i) => books[i] ? `<div>${cover(books[i][2], 64, 94)}<span class="serif">${books[i][0]}</span><span class="cap">${books[i][1]}</span></div>` : `<div>${slot(64, 94)}<span class="cap">no. ${i + 1}</span></div>`).join("")}</div>`;
+  const home = (prompt) => `<div class="top"><span class="label">bookmarked</span><span class="label">top 3</span><span class="label">stats</span><span class="label">friends</span></div><h1>hi larissa,</h1>${prompt}${sec("Friends reading now")}${pal("Milo", "Little Women", 3)}${pal("Tess", "Moby-Dick", 41)}${sec("You're reading now")}${row(["Middlemarch", "George Eliot", 0], "day 23")}${sec("Your lists")}${list("Literary classics", 5, 9)}${list("Fun books", 1, 6)}`;
+  const prompt = `<div class="row prompt"><span class="minis">${slot(14, 20).repeat(3)}</span><div class="main serif lead">pick your top 3 books</div><span>→</span></div>`;
+  const friend = (top) => `<div class="top"><span class="label">‹ your lists</span><span class="label">@milo</span></div><h1>milo's books</h1>${sec("milo's top 3")}${top}${sec("Reading now")}${row(["Little Women", "Louisa May Alcott", 4], "day 3")}${sec("milo's lists")}${list("Scary ones", 3, 7)}${list("Comfort reads", 4, 5)}`;
+  let picks = [1, 4];
+  const pick = () => `<div class="top"><span class="label">‹ your lists</span></div><h1>your top 3</h1>${shelf(picks.map((i) => read[i]))}${sec("Pick from the books you've read")}<div class="${picks.length === 3 ? "full" : ""}">${read.map((b, i) => { const n = picks.indexOf(i); return `<button class="row" data-i="${i}" aria-pressed="${n >= 0}">${info(b)}${n >= 0 ? `<span class="cap day">no. ${n + 1}</span>` : ""}</button>`; }).join("")}</div><span class="btn done">save</span>`;
+  document.getElementById("w").innerHTML = [
+    ["Start page, nothing picked yet", "A line under the greeting invites you to pick. It disappears once you have.", home(prompt)],
+    ["Start page, after picking", "Your top 3 is one tap away, in the menu at the top.", home("")],
+    ["Your top 3 (tap the books)", "The order you tap is the order they're in. Tap a book again to take it out.", `<div id="p"></div>`],
+    ["Friend's page A: big books", "Their top 3 stands side by side at the top.", friend(shelf(milo))],
+    ["Friend's page B: numbered rows", "The same simple rows as everywhere, with big numbers.", friend(milo.map((b, i) => `<div class="row"><span class="serif num">${i + 1}</span>${info(b)}</div>`).join(""))],
+  ].map(([t, d, h]) => `<section><p class="note"><b>${t}</b>${d}</p><div class="phone">${h}</div></section>`).join("");
+  const p = document.getElementById("p"); p.innerHTML = pick();
+  p.onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const i = +b.dataset.i; if (picks.includes(i)) picks = picks.filter((x) => x !== i); else if (picks.length < 3) picks.push(i); p.innerHTML = pick(); };
+</script>
+</body>
+</html>

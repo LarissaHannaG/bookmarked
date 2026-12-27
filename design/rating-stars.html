@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bookmarked: star rating mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..500,100&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Mockup only. Values copied from design/tokens.ts and src/index.css. */
+  :root { --butter: #F7E594; --ink: #1C1917; --muted: #1C1917BF; --line: #1C19174D; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: var(--ink); font: 400 15px/21px Figtree, sans-serif; padding: 32px 16px 48px; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 840px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 375px)); gap: 40px 48px; justify-content: center; }
+  .serif, h1 { font-family: Fraunces, Georgia, serif; font-weight: 380; font-variation-settings: "SOFT" 100, "opsz" 48; letter-spacing: -.015em; }
+  h1 { font-size: 36px; line-height: 36px; margin: 16px 0; }
+  .lead { font-size: 19px; line-height: 23px; display: block; }
+  .label { font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: .16em; text-transform: uppercase; }
+  .cap { font-size: 12.5px; line-height: 16px; display: block; }
+  .muted { color: var(--muted); }
+  .note { margin-bottom: 12px; font-weight: 600; }
+  .phone { background: var(--butter); height: 720px; border-radius: 32px; padding: 24px 22px; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+  .between { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .bar { height: 8px; border: 1px solid; border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 56%; background: var(--ink); }
+  .tabs { display: flex; gap: 24px; margin-top: 24px; border-bottom: 1px solid; }
+  .tabs span { line-height: 40px; opacity: .5; }
+  .tabs .on { opacity: 1; box-shadow: inset 0 -2px 0 var(--ink); }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .cover { width: 26px; height: 38px; border-radius: 3px; flex: none; background: repeating-linear-gradient(90deg, var(--a) 0 5px, var(--b) 5px 10px); }
+  .stars { display: inline-flex; gap: 2px; flex: none; }
+  .stars svg { width: var(--s); height: var(--s); display: block; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+  .stars .f { fill: var(--ink); }
+  .verdict { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+  .rating { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; border-bottom: 1px solid var(--line); }
+  .dot { margin-left: auto; width: 22px; height: 22px; border: 1px solid; border-radius: 99px; padding: 4px; }
+  .rating[aria-checked=true] .dot::after { content: ""; display: block; height: 100%; border-radius: 99px; background: var(--ink); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .next { margin: auto auto 0; min-height: 44px; padding: 0 22px; border: 1px solid; border-radius: 99px; display: grid; place-items: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section>
+    <p class="note">In a list, "read" tab</p>
+    <div class="phone">
+      <div class="top"><span class="label">‹ your lists</span></div>
+      <h1>literary classics</h1>
+      <div class="between cap"><span>5 of 9 read</span><span>56%</span></div>
+      <div class="bar"><i></i></div>
+      <div class="tabs"><span class="label">To read · 4</span><span class="label on">Read · 5</span></div>
+      <div id="books"></div>
+    </div>
+  </section>
+  <section>
+    <p class="note">Rating a finished book (tap a row)</p>
+    <div class="phone">
+      <div class="top"><span class="label">‹ not yet</span><span class="label">1 / 2</span></div>
+      <span class="cover" style="--a:#8FB996;--b:#C1D8C5;width:44px;height:64px;margin-top:24px"></span>
+      <h1 style="margin-bottom:24px">you finished Emma.</h1>
+      <span class="label" style="padding-bottom:7px;border-bottom:1px solid">How was it?</span>
+      <div id="rate" role="radiogroup" aria-label="Rating"></div>
+      <span class="next">next</span>
+    </div>
+  </section>
+</div>
+<script>
+  const words = ["meh", "it was okay", "enjoyed it", "loved it", "obsessed"];
+  const stars = (n, s) => `<span class="stars" role="img" aria-label="${n} of 5 stars" style="--s:${s}px">` + words.map((_, i) =>
+    `<svg viewBox="0 0 24 24" class="${i < n ? "f" : ""}"><path d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4L2.8 9.6l6.4-.9z"/></svg>`).join("") + "</span>";
+  const books = [
+    ["Pride and Prejudice", "Jane Austen", 5, "#E2553A", "#EFA293"], ["Jane Eyre", "Charlotte Brontë", 4, "#BAD6FD", "#D9E8FE"],
+    ["The Great Gatsby", "F. Scott Fitzgerald", 3, "#570301", "#A37473"], ["Frankenstein", "Mary Shelley", 2, "#B9A4E0", "#D8CDEE"],
+    ["Moby-Dick", "Herman Melville", 1, "#F5BAD5", "#FAD9E8"]];
+  document.getElementById("books").innerHTML = books.map(([t, a, r, c, d]) =>
+    `<div class="row"><span class="cover" style="--a:${c};--b:${d}"></span><div><span class="serif lead">${t}</span><span class="cap muted">${a}</span><span class="cap verdict">${stars(r, 14)}“${words[r - 1]}”</span></div></div>`).join("");
+  const rate = document.getElementById("rate");
+  rate.innerHTML = words.map((w, i) =>
+    `<button class="rating" role="radio" aria-checked="${i === 3}">${stars(i + 1, 20)}<span class="serif lead">${w}</span><span class="dot"></span></button>`).join("");
+  rate.onclick = (e) => { const b = e.target.closest("button"); if (b) for (const x of rate.children) x.setAttribute("aria-checked", x === b); };
+</script>
+</body>
+</html>

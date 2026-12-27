@@ -34,8 +34,9 @@
   .verdict { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
   .rating { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; border-bottom: 1px solid var(--line); }
-  .dot { margin-left: auto; width: 22px; height: 22px; border: 1px solid; border-radius: 99px; padding: 4px; }
-  .rating[aria-checked=true] .dot::after { content: ""; display: block; height: 100%; border-radius: 99px; background: var(--ink); }
+  .rating > * { transition: opacity 120ms; }
+  [role=radiogroup]:has([aria-checked=true]) .rating[aria-checked=false] > * { opacity: .5; } /* same fade as the inactive tab */
+  @media (prefers-reduced-motion: reduce) { .rating > * { transition: none; } }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .next { margin: auto auto 0; min-height: 44px; padding: 0 22px; border: 1px solid; border-radius: 99px; display: grid; place-items: center; }
 </style>
@@ -54,7 +55,7 @@
     </div>
   </section>
   <section>
-    <p class="note">Rating a finished book (tap a row)</p>
+    <p class="note">Rating a finished book (tap anywhere on a line)</p>
     <div class="phone">
       <div class="top"><span class="label">‹ not yet</span><span class="label">1 / 2</span></div>
       <span class="cover" style="--a:#8FB996;--b:#C1D8C5;width:44px;height:64px;margin-top:24px"></span>
@@ -77,7 +78,7 @@
     `<div class="row"><span class="cover" style="--a:${c};--b:${d}"></span><div><span class="serif lead">${t}</span><span class="cap muted">${a}</span><span class="cap verdict">${stars(r, 14)}“${words[r - 1]}”</span></div></div>`).join("");
   const rate = document.getElementById("rate");
   rate.innerHTML = words.map((w, i) =>
-    `<button class="rating" role="radio" aria-checked="${i === 3}">${stars(i + 1, 20)}<span class="serif lead">${w}</span><span class="dot"></span></button>`).join("");
+    `<button class="rating" role="radio" aria-checked="${i === 3}">${stars(i + 1, 20)}<span class="serif lead">${w}</span></button>`).join("");
   rate.onclick = (e) => { const b = e.target.closest("button"); if (b) for (const x of rate.children) x.setAttribute("aria-checked", x === b); };
 </script>
 </body>

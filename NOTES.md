@@ -36,3 +36,4 @@ One line each is enough.
 - Rating texts changed to: meh / it was okay / enjoyed it / loved it / obsessed (old ones felt off). Ratings are stored as 1–5, so existing ratings just show the new words.
 - Bug: finished book still showed 'Reading now'. Fix: chip and friends' 'reading now' only count unread books, 'mark as unread' clears it too, and a database trigger (fix-reading-now.sql) clears reading_now whenever a book is read.
 - Test accounts (Tess, Milo) deleted in Supabase; removed their local logins file and the demo books script.
+- Star rating mockup: the AI added radio circles on the right of each rating option; Larissa found them super weird. Removed, the whole line is the button.

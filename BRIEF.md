@@ -11,7 +11,7 @@ Fill this in on Monday, in about 10 minutes. Rough notes are fine.
   3. Add a book to a list by title and author. Inside a list, books are split into **to read** and **read**.
   4. Mark the book you're reading right now (that's what friends see), then mark it read: a quick 1–5 rating, worded playfully (that's the whole review), then the date you finished it (today by default, can be changed; stats use it).
   5. Start page: your lists with progress for each (e.g. 4 of 9 read), and which books your friends are reading right now.
-  6. Stats: books read per year (and per month), and how long a book takes you. Nothing else.
+  6. Stats: books read per year (and per month), and how long a book takes you, plus which books were finished this month / this year. Nothing else.
   7. Follow a friend and see their lists and what they're reading now (all lists are visible to friends in v1)
 - **Explicitly not in v1:** (park ideas here so they don't sneak in)
   - Shelves (want to read / reading / read as a separate system): replaced by lists

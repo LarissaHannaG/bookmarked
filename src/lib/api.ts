@@ -132,9 +132,15 @@ export async function getReadingNow(ownerId: string): Promise<Book | null> {
   return must(await supabase.from("books").select(BOOK_FIELDS).eq("owner_id", ownerId).eq("reading_now", true).eq("status", "to_read").maybeSingle());
 }
 
-export async function getFinishedBooks(ownerId: string): Promise<Pick<Book, "started_at" | "finished_at">[]> {
+export async function getFinishedBooks(ownerId: string): Promise<Book[]> {
   return must(
-    await supabase.from("books").select("started_at,finished_at").eq("owner_id", ownerId).eq("status", "read").not("finished_at", "is", null),
+    await supabase
+      .from("books")
+      .select(BOOK_FIELDS)
+      .eq("owner_id", ownerId)
+      .eq("status", "read")
+      .not("finished_at", "is", null)
+      .order("finished_at", { ascending: false }),
   );
 }
 

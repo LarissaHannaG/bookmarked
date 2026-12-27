@@ -149,6 +149,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
 .stat-rows { margin-top: var(--space-lg); border-top: var(--stroke-hairline) solid var(--color-line-strong); }
 .stat-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: var(--stroke-hairline) solid var(--color-line-strong); }
 
+.month-label { padding: 20px 0 7px; border-bottom: var(--stroke-hairline) solid var(--color-line); }
+
 /* ---------- rating ---------- */
 .stars { display: inline-flex; gap: var(--star-gap); flex: 0 0 auto; }
 .stars svg { display: block; width: var(--star-sm); height: var(--star-sm); fill: none; stroke: var(--color-ink); stroke-width: var(--star-stroke); stroke-linejoin: round; }

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bookmarked: book suggestions</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..500,100&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Mockup only. Values copied from design/tokens.ts and src/index.css. */
+  :root { --butter: #F7E594; --ink: #1C1917; --muted: #1C1917BF; --line: #1C19174D; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: var(--ink); font: 400 15px/21px Figtree, sans-serif; padding: 32px 16px 48px; -webkit-font-smoothing: antialiased; }
+  .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 375px)); gap: 40px 36px; justify-content: center; }
+  .serif, h1 { font-family: Fraunces, Georgia, serif; font-weight: 380; font-variation-settings: "SOFT" 100, "opsz" 48; letter-spacing: -.015em; }
+  h1 { font-size: 36px; line-height: 36px; margin: 16px 0 24px; }
+  .lead { font-size: 19px; line-height: 23px; display: block; }
+  .label { font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: .16em; text-transform: uppercase; }
+  .sec { display: block; padding-bottom: 7px; border-bottom: 1px solid; } * + .sec { margin-top: 24px; } h1 + .sec { margin-top: 0; }
+  .cap { font-size: 12.5px; line-height: 16px; color: var(--muted); }
+  .note { margin-bottom: 12px; min-height: 63px; } .note b { font-weight: 600; display: block; }
+  .phone { background: var(--butter); min-height: 812px; border-radius: 32px; padding: 24px 22px 32px; }
+  .top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 16px; } .top span:first-child { margin-right: auto; }
+  .row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .main { flex: 1; min-width: 0; } .main > .cap { display: block; } .day { flex: none; white-space: nowrap; }
+  .cover { flex: none; width: var(--w, 26px); height: var(--h, 38px); border-radius: 3px; background: repeating-linear-gradient(90deg, var(--a) 0 5px, var(--b) 5px 10px); }
+  .avatar { width: 28px; height: 28px; border: 1px solid; border-radius: 99px; display: grid; place-items: center; flex: none; font-weight: 600; font-size: 10px; }
+  .main b { font-weight: 600; }
+  .list { padding: 12px 0 13px; border-bottom: 1px solid var(--line); } .between { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .bar { height: 8px; border: 1px solid; border-radius: 99px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--ink); }
+  .tabs { display: flex; gap: 24px; margin-top: 24px; border-bottom: 1px solid; } .tabs span { line-height: 40px; opacity: .5; } .tabs .on { opacity: 1; box-shadow: inset 0 -2px 0 var(--ink); }
+  .tag { display: inline-block; border: 1px solid; border-radius: 99px; padding: 2px 8px; margin-top: 5px; }
+  .open { border-bottom: 0; } .actions { display: flex; gap: 8px; padding: 0 0 12px 38px; border-bottom: 1px solid var(--line); }
+  .btn { min-height: 36px; padding: 0 14px; font-size: 12.5px; border: 1px solid; border-radius: 99px; display: inline-flex; align-items: center; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+  .slot { flex: none; width: var(--w); height: var(--h); border: 1px dashed; border-radius: 3px; }
+  .prompt { border-top: 1px solid; border-bottom-color: var(--ink); margin-bottom: 24px; } .minis { display: flex; gap: 4px; }
+  .num { font-size: 36px; line-height: 38px; width: 26px; flex: none; }
+  button.row { width: 100%; } .full button.row > * { opacity: .5; }
+  .stars { display: inline-flex; gap: 2px; } .stars svg { width: 14px; height: 14px; display: block; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; } .stars .f { fill: var(--ink); }
+  .main > .verdict { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--ink); }
+  input { width: 100%; min-height: 48px; font: 400 16px/21px Figtree, sans-serif; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; outline: none; padding: 0; }
+  input::placeholder { color: var(--muted); opacity: 1; } input:focus { border-bottom: 2px solid var(--ink); }
+  .empty { padding: 16px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .phone { display: flex; flex-direction: column; overflow: hidden; }
+  .serif input, input.serif { font-family: Fraunces, Georgia, serif; font-weight: 380; font-variation-settings: "SOFT" 100, "opsz" 48; }
+  input { min-height: 44px; border-bottom-color: var(--ink); }
+  .form { padding: 8px 0 16px; border-bottom: 1px solid var(--line); }
+  .sug { padding: 12px 0 0; } .sug .row { padding: 8px 0; } .sug p { padding: 0 0 8px; }
+  .buttons { display: flex; gap: 8px; align-items: center; margin-top: 16px; } .off { opacity: .45; } .text { font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; min-height: 36px; display: inline-flex; align-items: center; }
+  .keys { margin: auto -22px -32px; height: 300px; background: #D5D7DC; display: grid; place-items: center; color: #55585F; font-size: 13px; }
+  .phone.short { padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="w"></div>
+<script>
+  const C = [["#E2553A","#EFA293"],["#8FB996","#C1D8C5"],["#570301","#A37473"],["#BAD6FD","#D9E8FE"],["#F5BAD5","#FAD9E8"],["#B9A4E0","#D8CDEE"]];
+  const cover = (c) => `<span class="cover" style="--a:${C[c][0]};--b:${C[c][1]}"></span>`;
+  const row = ([t, a, c, d]) => `<div class="row">${cover(c)}<div class="main"><span class="serif lead">${t}</span><span class="cap">${a}</span></div>${d ? `<span class="cap day">${d}</span>` : ""}</div>`;
+  const books = [["Jane Eyre", "Charlotte Brontë", 3], ["Dubliners", "James Joyce", 4], ["Emma", "Jane Austen", 5]];
+  // sample suggestions, most popular first (the real ones would come from Open Library)
+  const known = [["The Secret History", "Donna Tartt"], ["Dune", "Frank Herbert"], ["Beloved", "Toni Morrison"], ["Middlemarch", "George Eliot"], ["Middlesex", "Jeffrey Eugenides"], ["The Midnight Library", "Matt Haig"], ["Dune Messiah", "Frank Herbert"], ["The Secret Garden", "Frances Hodgson Burnett"], ["The Secret Agent", "Joseph Conrad"], ["The Secret Adversary", "Agatha Christie"], ["Der Vorleser", "Bernhard Schlink"], ["Fourth Wing", "Rebecca Yarros"]];
+  const page = `<div class="top"><span class="label">‹ your lists</span></div><h1 style="margin-bottom:16px">literary classics</h1><div class="between" style="font-size:12.5px;line-height:16px"><span>5 of 8 read</span><span>63%</span></div><div class="bar" style="flex:none"><i style="width:63%"></i></div>`;
+  const tabs = `<div class="tabs"><span class="label on">To read · 3</span><span class="label">Read · 5</span></div>`;
+  const form = `<div class="form"><input class="serif" placeholder="Title" aria-label="Title" autocomplete="off"><div class="sug" hidden></div><input placeholder="Author" aria-label="Author" autocomplete="off" style="margin-top:8px"><div class="buttons"><span class="btn">add to list</span><span class="text">cancel</span></div></div>`;
+  const rest = books.map(row).join("");
+  document.getElementById("w").innerHTML = [
+    ["1. Typing (try it: secret, midd, dune)", "Suggestions appear between title and author. Tap one and both fields fill in.", "short", tabs + form + `<div class="keys">phone keyboard</div>`, "the secret", ""],
+    ["2. After tapping a suggestion", "Both fields are filled, the suggestions are gone. You can still change them.", "", page + tabs + form + rest, "The Secret History", "Donna Tartt"],
+    ["3. Nothing found", "A quiet line, and you type the author yourself like today.", "short", tabs + form + `<div class="keys">phone keyboard</div>`, "larissa's diary", ""],
+  ].map(([t, d, c, h, a, b]) => `<section data-a="${a}" data-b="${b}"><p class="note"><b>${t}</b>${d}</p><div class="phone ${c}">${h}</div></section>`).join("");
+  for (const el of document.querySelectorAll("section")) {
+    const [title, author] = el.querySelectorAll("input"), sug = el.querySelector(".sug"), btn = el.querySelector(".btn");
+    const draw = (quiet) => {
+      const q = title.value.trim().toLowerCase(), hits = known.filter(([t]) => [t, t.replace(/^(The|Der) /, "")].some((x) => x.toLowerCase().startsWith(q))).slice(0, 4);
+      btn.classList.toggle("off", !q); sug.hidden = quiet || q.length < 3;
+      sug.innerHTML = hits.length ? `<span class="label sec">Suggestions</span>` + hits.map(([t, a]) => `<button class="row" data-t="${t}" data-u="${a}"><span class="main"><span class="serif lead">${t}</span><span class="cap">${a}</span></span></button>`).join("") : `<p class="cap">No suggestions. Just type the author yourself.</p>`;
+    };
+    title.value = el.dataset.a; author.value = el.dataset.b; draw(!!el.dataset.b);
+    title.oninput = () => draw();
+    sug.onclick = (e) => { const b = e.target.closest("button"); if (b) { title.value = b.dataset.t; author.value = b.dataset.u; draw(true); } };
+  }
+</script>
+</body>
+</html>

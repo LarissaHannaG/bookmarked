@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import { AddBook } from "../components/AddBook";
 import { BookInfo } from "../components/BookInfo";
 import { Progress } from "../components/Progress";
 import { Verdict } from "../components/Stars";
@@ -16,8 +17,6 @@ export function ListPage({ id }: { id: string }) {
   const [tab, setTab] = useState<BookStatus>(window.location.hash.includes("tab=read") ? "read" : "to_read");
   const [open, setOpen] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const [title, setTitle] = useState("");
-  const [author, setAuthor] = useState("");
   const [error, setError] = useState("");
 
   if (list.error) return <main className="screen"><a className="label label-link" href="#/">‹ back</a><p className="error">{list.error}</p></main>;
@@ -39,12 +38,8 @@ export function ListPage({ id }: { id: string }) {
     }
   }
 
-  async function add(e: FormEvent) {
-    e.preventDefault();
-    if (!title.trim()) return;
+  async function add(title: string, author: string) {
     await run(() => addBook(me.id, id, title, author, all.at(-1)?.color));
-    setTitle("");
-    setAuthor("");
     setTab("to_read");
     setAdding(false);
   }
@@ -75,23 +70,13 @@ export function ListPage({ id }: { id: string }) {
       </div>
 
       {error && <p className="error" role="alert">{error}</p>}
-      {books.data && shown.length === 0 && (
+      {mine && adding && <AddBook onAdd={add} onCancel={() => setAdding(false)} />}
+      {books.data && shown.length === 0 && !adding && (
         <p className="empty">{tab === "to_read" ? (mine ? "Nothing to read yet. Add a book below." : "Nothing on the to-read side.") : "Nothing finished yet."}</p>
       )}
       {shown.map((b) => (
         <BookRow key={b.id} book={b} mine={mine} open={open === b.id} onToggle={() => setOpen(open === b.id ? null : b.id)} run={run} />
       ))}
-
-      {mine && adding && (
-        <form className="inline-form" onSubmit={add}>
-          <input className="input serif" autoFocus placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} />
-          <input className="input" placeholder="Author" value={author} onChange={(e) => setAuthor(e.target.value)} maxLength={120} />
-          <div className="form-buttons">
-            <button className="btn btn-small" disabled={!title.trim()}>add to list</button>
-            <button type="button" className="text-btn" onClick={() => setAdding(false)}>cancel</button>
-          </div>
-        </form>
-      )}
 
       {mine && (
         <div className="bottom">

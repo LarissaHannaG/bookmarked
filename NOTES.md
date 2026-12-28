@@ -43,3 +43,4 @@ One line each is enough.
 - Reading now: several books at once, with the day count (start day = day 1), and your own books on the start page. Needs supabase/several-reading-now.sql run once, before going live.
 - Top 3 books, mockup round 1: the AI's picking page was one long unsorted list without ratings. Larissa: add a search, show the ratings, sort by highest rating, and use numbered rows instead of big books.
 - Top 3 books built: own page with search, ratings and highest rated first; saves on every tap; shown on the friend's page. Needs supabase/top-3.sql run once, before going live.
+- Book suggestions while adding a book: Open Library (free, no key; Google Books needs a key). Its own ranking is poor for half-typed titles, so the app re-sorts: titles starting with what you typed, most popular first.

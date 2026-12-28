@@ -8,7 +8,7 @@ Fill this in on Monday, in about 10 minutes. Rough notes are fine.
 - **The core flow** (the only thing v1 must do, start to finish):
   1. Sign up / log in
   2. Make your own lists (e.g. "Literary classics", "Fun books"). Lists are the main thing in the app.
-  3. Add a book to a list by title and author. Inside a list, books are split into **to read** and **read**.
+  3. Add a book to a list by title and author (titles are suggested while you type, from Open Library). Inside a list, books are split into **to read** and **read**.
   4. Mark the books you're reading right now, one or several (that's what friends see, with how many days you've been reading), then mark a book read: a quick 1–5 rating, worded playfully (that's the whole review), then the date you finished it (today by default, can be changed; stats use it).
   5. Start page: your lists with progress for each (e.g. 4 of 9 read), which books your friends are reading right now, and which ones you are.
   6. Stats: books read per year (and per month), and how long a book takes you, plus which books were finished this month / this year. Nothing else.

@@ -130,6 +130,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
 .input:focus { border-bottom-width: 2px; padding-bottom: 9px; }
 .form { display: flex; flex-direction: column; gap: var(--space-md); }
 .inline-form { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-sm) 0 var(--space-md); border-bottom: var(--stroke-hairline) solid var(--color-line); }
+.add-book { scroll-margin-top: 64px; } /* keeps the tabs above it in view */
+.suggestions { padding-top: var(--space-sm); }
 .form-buttons { display: flex; gap: var(--space-sm); align-items: center; margin-top: var(--space-sm); }
 
 .tabs { display: flex; gap: var(--space-lg); margin-top: var(--space-lg); border-bottom: var(--stroke-hairline) solid var(--color-line-strong); }
